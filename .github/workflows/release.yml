@@ -82,6 +82,9 @@ jobs:
           $target = Join-Path $env:RUNNER_TEMP 'movim clean'
           $p = Start-Process ./movim-Setup.exe -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/NOICONS','/TASKS=""',('/DIR="' + $target + '"')) -WindowStyle Hidden -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Installation failed: $($p.ExitCode)" }
+          $terminalConfig = "$target/neovim/lua/movim-terminal/wezterm.lua"
+          $fontReport = & "$target/.tools/movim-terminal/wezterm.exe" --config-file $terminalConfig ls-fonts --text 'سلام' 2>&1 | Out-String
+          if ($LASTEXITCODE -ne 0 -or $fontReport -notmatch 'DejaVu' -or $fontReport -match 'Error converting|Error evaluating') { throw "Movim Terminal font/config validation failed: $fontReport" }
           node neovim/installer/verify-package.cjs "$target/neovim"
           node neovim/ai/verify.cjs "$target/neovim/ai"
           if ($LASTEXITCODE -ne 0) { throw 'AI component verification failed.' }

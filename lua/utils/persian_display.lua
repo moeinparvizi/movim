@@ -104,7 +104,9 @@ function M.runs(line)
 end
 
 function M.setup()
-  if vim.fn.filereadable(renderer_path) == 1 then
+  if vim.env.MOVIM_TERMINAL == '1' then
+    M.set_renderer("terminal", false)
+  elseif vim.fn.filereadable(renderer_path) == 1 then
     local ok, lines = pcall(vim.fn.readfile, renderer_path)
     if ok and (lines[1] == "editor" or lines[1] == "terminal") then
       M.set_renderer(lines[1], false)

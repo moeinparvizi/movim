@@ -48,6 +48,43 @@ if [ "$#" -gt 0 ] && [ -d "$1" ]; then cd "$1"; export MOVIM_PROJECT_DIR="$PWD";
 exec nvim "$@"
 LAUNCHER
 chmod 755 "$BIN_DIR/movim"
+TERMINAL_BIN="$(command -v wezterm || true)"
+if [ -z "$TERMINAL_BIN" ] && [ "$(uname -m)" = x86_64 ]; then
+  tag='20240203-110809-5046fc22'
+  asset="WezTerm-$tag-Ubuntu20.04.AppImage"
+  runtime="${XDG_DATA_HOME:-$HOME/.local/share}/movim-terminal/$tag"
+  if [ ! -x "$runtime/squashfs-root/AppRun" ]; then
+    mkdir -p "$runtime"
+    staging="$(mktemp -d "$runtime/install.XXXXXX")"
+    trap 'rm -rf "$staging"' EXIT
+    (cd "$staging"
+     base="https://github.com/wezterm/wezterm/releases/download/$tag/$asset"
+     curl -fLSs --retry 3 "$base" -o "$asset"
+     hash="$(curl -fLSs --retry 3 "$base.sha256" | awk 'NR==1 {print $1}')"
+     [[ "$hash" =~ ^[[:xdigit:]]{64}$ ]]
+     printf '%s  %s\n' "$hash" "$asset" | sha256sum -c -
+     chmod 755 "$asset"; "./$asset" --appimage-extract >/dev/null
+     mv squashfs-root "$runtime/")
+  fi
+  TERMINAL_BIN="$runtime/squashfs-root/AppRun"
+fi
+if [ -z "$TERMINAL_BIN" ]; then
+  echo 'Install native WezTerm for this architecture and rerun Install.sh to enable the desktop launcher. The movim CLI is installed.' >&2
+  exit 1
+fi
+printf '#!/usr/bin/env bash\nexec %q --config-file %q start --always-new-process "$@"\n' "$TERMINAL_BIN" "$CONFIG_DIR/lua/movim-terminal/wezterm.lua" > "$BIN_DIR/movim-terminal"
+chmod 755 "$BIN_DIR/movim-terminal"
+apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+mkdir -p "$apps"
+cat > "$apps/org.movim.Terminal.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=Movim
+Exec="$BIN_DIR/movim-terminal"
+Icon=$CONFIG_DIR/lua/movim-terminal/movim.png
+Terminal=false
+Categories=Development;TextEditor;
+DESKTOP
 echo 'Installed. Run ~/.local/bin/movim (add ~/.local/bin to PATH if needed).'
-echo 'Select DejaVuSansM Nerd Font Mono in your terminal settings for Persian glyphs and icons.'
+echo 'Select Movim from the application menu to use the dedicated terminal.'
 echo 'The first run installs plugins and language tools; Git and an internet connection are required.'

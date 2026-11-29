@@ -32,7 +32,7 @@
     translations.forEach(item => { item.node.innerHTML = fa() ? item.fa : item.en; });
     toggle.textContent = fa() ? 'EN' : 'فارسی';
     toggle.setAttribute('aria-label', fa() ? 'Switch to English' : 'تغییر زبان به فارسی');
-    document.title = fa() ? 'movim — محیط تو. قواعد تو.' : 'movim — your editor. your rules.';
+    document.title = fa() ? 'موویم — پروژه‌ات، در یک ترمینال' : 'Movim — Your project, in one terminal';
     document.querySelector('[data-nav-label]')?.setAttribute('aria-label', fa() ? 'ناوبری اصلی' : 'Main navigation');
     document.querySelector('[data-editor-label]')?.setAttribute('aria-label', fa() ? 'پیش‌نمایش تعاملی محیط movim' : 'Interactive preview of movim');
     document.querySelectorAll('[data-docs-link]').forEach(link => { link.href = fa() ? 'docs/README.html' : 'docs-en/README.html'; });
@@ -102,14 +102,15 @@
   let pages = null;
   let loading = null;
   let searchFailed = false;
-  const searchRoot = document.body.dataset.searchRoot || 'docs/';
+  const rootForLanguage = () => home ? (fa() ? 'docs/' : 'docs-en/') : './';
+  let searchRoot;
   if (!home && !fa()) translations.forEach(item => { item.node.innerHTML = item.en; });
   function renderSearch() {
     results.replaceChildren();
     if (searchFailed) { info.textContent = fa() ? 'جست‌وجو بارگیری نشد. فهرست فصل‌ها همچنان در دسترس است؛ دوباره امتحان کن.' : 'Search could not load. The chapter index is still available; try again.'; return; }
     if (!pages) { info.textContent = fa() ? 'در حال بارگیری فهرست…' : 'Loading documentation…'; return; }
     const matches = window.movimSearch.searchPages(pages, input.value);
-    info.textContent = input.value.trim() ? (matches.length ? (fa() ? `${matches.length.toLocaleString('fa')} نتیجه` : `${matches.length} results`) : (fa() ? 'نتیجه‌ای پیدا نشد. عبارت دیگری امتحان کن.' : 'No results. Try another search.')) : (fa() ? 'شروع مطالعه؛ یا در متن تمام فصل‌ها جست‌وجو کن.' : 'The complete Persian handbook. Search any chapter.');
+    info.textContent = input.value.trim() ? (matches.length ? (fa() ? `${matches.length.toLocaleString('fa')} نتیجه` : `${matches.length} results`) : (fa() ? 'نتیجه‌ای پیدا نشد. عبارت دیگری امتحان کن.' : 'No results. Try another search.')) : (fa() ? 'شروع مطالعه؛ یا در متن تمام فصل‌ها جست‌وجو کن.' : 'Search any section of the English guide.');
     matches.forEach(page => {
       const item = document.createElement('li');
       const link = document.createElement('a');
@@ -127,8 +128,12 @@
   }
   async function openSearch() {
     if (!dialog) return;
+    const root = rootForLanguage();
+    if (searchRoot !== root) {
+      searchRoot = root; pages = null; loading = null; searchFailed = false;
+    }
     dialog.dir = fa() ? 'rtl' : 'ltr';
-    input.placeholder = fa() ? 'مثلاً دیباگ، تم یا Space ff…' : 'Search the Persian handbook…';
+    input.placeholder = fa() ? 'مثلاً دیباگ، تم یا Space ff…' : 'Search the English guide…';
     document.getElementById('search-title').textContent = fa() ? 'جست‌وجوی مستندات' : 'Search documentation';
     dialog.querySelector('[data-close-search]').setAttribute('aria-label', fa() ? 'بستن جست‌وجو' : 'Close search');
     results.setAttribute('aria-label', fa() ? 'نتایج جست‌وجو' : 'Search results');
@@ -137,7 +142,7 @@
     renderSearch();
     if (!loading && !pages) {
       searchFailed = false;
-      loading = fetch(searchRoot + 'search.json?v=' + encodeURIComponent(document.body.dataset.searchVersion)).then(response => { if (!response.ok) throw new Error('Search unavailable'); return response.json(); }).then(data => { pages = data; }).catch(() => { searchFailed = true; }).finally(() => { loading = null; renderSearch(); });
+      loading = fetch(searchRoot + 'search.json?v=' + encodeURIComponent(document.body.dataset.searchVersion)).then(response => { if (!response.ok) throw new Error('Search unavailable'); return response.json(); }).then(data => { if (root === searchRoot) pages = data; }).catch(() => { if (root === searchRoot) searchFailed = true; }).finally(() => { if (root === searchRoot) { loading = null; renderSearch(); } });
     }
     await loading;
   }

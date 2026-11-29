@@ -57,6 +57,12 @@ map("<leader>w=", "<C-w>=", "Equalize window sizes")
 map("<leader>ww", "<C-w>w", "Cycle windows")
 
 -- Terminal-mode navigation
+for direction, arrow in pairs({ h = "Left", j = "Down", k = "Up", l = "Right" }) do
+  local move = "<C-\\><C-n><C-w>" .. direction
+  for _, key in ipairs({ direction, "<" .. arrow .. ">", "<C-" .. direction .. ">", "<C-" .. arrow .. ">" }) do
+    map("<C-w>" .. key, move, "Terminal: move " .. arrow, "t")
+  end
+end
 map("<C-h>", "<C-\\><C-n><C-w>h", "Terminal: go left", "t")
 map("<C-j>", "<C-\\><C-n><C-w>j", "Terminal: go down", "t")
 map("<C-k>", "<C-\\><C-n><C-w>k", "Terminal: go up", "t")

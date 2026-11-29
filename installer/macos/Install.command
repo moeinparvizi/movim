@@ -35,6 +35,9 @@ eval "$(brew shellenv)"
 
 echo 'Installing Neovim, Node.js, ripgrep, fd and lazygit...'
 brew install neovim node ripgrep fd lazygit git
+if [ ! -x /Applications/WezTerm.app/Contents/MacOS/wezterm-gui ] && [ ! -x "$HOME/Applications/WezTerm.app/Contents/MacOS/wezterm-gui" ]; then
+  brew install --cask wezterm
+fi
 if [ -d "$CONFIG_SOURCE/fonts" ]; then
   mkdir -p "$HOME/Library/Fonts"
   for font in "$CONFIG_SOURCE"/fonts/*.ttf; do
@@ -97,6 +100,23 @@ exec "$HOME/.local/bin/movim" "$@"
 SHORTCUT
 chmod 755 "$HOME/Applications/movim.command"
 
+APP="$HOME/Applications/Movim.app/Contents"
+mkdir -p "$APP/MacOS" "$APP/Resources"
+cat > "$APP/MacOS/Movim" <<'TERMINAL'
+#!/bin/bash
+cd "$HOME"
+for gui in /Applications/WezTerm.app/Contents/MacOS/wezterm-gui "$HOME/Applications/WezTerm.app/Contents/MacOS/wezterm-gui"; do
+  if [ -x "$gui" ]; then exec "$gui" --config-file "$HOME/.config/web-neovim/lua/movim-terminal/wezterm.lua" start --always-new-process; fi
+done
+exit 1
+TERMINAL
+chmod 755 "$APP/MacOS/Movim"
+cat > "$APP/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict><key>CFBundleIdentifier</key><string>org.movim.terminal</string><key>CFBundleName</key><string>Movim</string><key>CFBundleExecutable</key><string>Movim</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleIconFile</key><string>Movim.icns</string></dict></plist>
+PLIST
+cp "$CONFIG_DIR/lua/movim-terminal/movim.icns" "$APP/Resources/Movim.icns"
+
 PROFILE="$HOME/.zprofile"
 PATH_LINE='export PATH="$HOME/.local/bin:$PATH" # Web Neovim'
 touch "$PROFILE"
@@ -109,6 +129,5 @@ NVIM_APPNAME=web-neovim nvim --headless '+Lazy! install' '+Lazy! restore' '+qa'
 
 echo
 echo 'Installation complete. Open a new Terminal and run: movim'
-echo 'You can also open Applications/movim.command.'
-echo 'Select DejaVuSansM Nerd Font Mono in your terminal settings for Persian glyphs and icons.'
+echo 'Open ~/Applications/Movim.app for Movim Terminal, or use movim in your existing terminal.'
 read -r -p 'Press Enter to close. ' _ || true

@@ -72,6 +72,14 @@ end
 
 local function bind(buf)
   local opts = { buffer = buf, silent = true }
+  vim.keymap.set("n", "<LeftRelease>", function()
+    local mouse = vim.fn.getmousepos()
+    if mouse.winid == vim.api.nvim_get_current_win() and mouse.line > 0
+        and vim.fn.jobwait({ vim.b[buf].terminal_job_id }, 0)[1] == -1 then
+      return "<LeftRelease>i"
+    end
+    return "<LeftRelease>"
+  end, { buffer = buf, expr = true, silent = true })
   for _, mode in ipairs({ "n", "t" }) do
     vim.keymap.set(mode, "<M-]>", function() M.cycle(1) end, vim.tbl_extend("force", opts, { desc = "Next terminal tab" }))
     vim.keymap.set(mode, "<M-[>", function() M.cycle(-1) end, vim.tbl_extend("force", opts, { desc = "Previous terminal tab" }))

@@ -41,7 +41,8 @@ SolidCompression=no
 WizardStyle=modern
 ChangesEnvironment=yes
 DisableProgramGroupPage=yes
-UninstallDisplayIcon={app}\.tools\nvim-win64\bin\nvim.exe
+SetupIconFile={#Workspace}\neovim\lua\movim-terminal\movim.ico
+UninstallDisplayIcon={app}\neovim\lua\movim-terminal\movim.ico
 
 [Tasks]
 #ifndef AiBuild
@@ -50,6 +51,7 @@ Name: addpath; Description: "Add movim to the current user's PATH (run movim or 
 Name: desktopicon; Description: "Create a desktop shortcut"; Flags: unchecked
 
 [Files]
+Source: "{#Workspace}\.tools\WezTerm-windows-20240203-110809-5046fc22\*"; DestDir: "{app}\.tools\movim-terminal"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#Workspace}\neovim\lua\utils\update-engine.cjs"; DestDir: "{tmp}"; DestName: "movim-update-engine.cjs"; Flags: dontcopy
 Source: "{#Workspace}\neovim\release.json"; DestDir: "{tmp}"; DestName: "movim-incoming-release.json"; Flags: dontcopy
 Source: "{#Workspace}\neovim\ai\dist\ai-release.json"; DestDir: "{tmp}"; DestName: "movim-incoming-ai.json"; Flags: dontcopy
@@ -97,8 +99,8 @@ Source: "WINDOWS-INSTALL.txt"; DestDir: "{app}"; Flags: ignoreversion isreadme
 Source: "{#Workspace}\.tools\installer-runtime.tar"; DestDir: "{tmp}"; Flags: ignoreversion deleteafterinstall
 
 [Icons]
-Name: "{group}\{#ProductName}"; Filename: "{app}\movim.cmd"; WorkingDir: "{userdocs}"
-Name: "{autodesktop}\{#ProductName}"; Filename: "{app}\movim.cmd"; WorkingDir: "{userdocs}"; Tasks: desktopicon
+Name: "{group}\{#ProductName}"; Filename: "{app}\.tools\movim-terminal\wezterm-gui.exe"; Parameters: "--config-file ""{app}\neovim\lua\movim-terminal\wezterm.lua"" start --always-new-process"; WorkingDir: "{userdocs}"; IconFilename: "{app}\neovim\lua\movim-terminal\movim.ico"
+Name: "{autodesktop}\{#ProductName}"; Filename: "{app}\.tools\movim-terminal\wezterm-gui.exe"; Parameters: "--config-file ""{app}\neovim\lua\movim-terminal\wezterm.lua"" start --always-new-process"; WorkingDir: "{userdocs}"; IconFilename: "{app}\neovim\lua\movim-terminal\movim.ico"; Tasks: desktopicon
 
 [Code]
 const EnvKey = 'Environment';

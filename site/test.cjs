@@ -81,7 +81,7 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
   Object.defineProperty(document, 'activeElement', { get: () => active });
   for (const node of document.querySelectorAll('button,input,a')) node.focus = () => { active = node; };
   const fetch = async url => {
-    if (url.includes('search.json?')) { if (searchOffline) throw new Error('Search network unavailable'); return { ok: true, json: async () => index }; }
+    if (url.includes('search.json?')) { if (searchOffline) throw new Error('Search network unavailable'); return { ok: true, json: async () => JSON.parse(load(path.posix.join(path.posix.dirname(file), url.split('?')[0]))) }; }
     if (offline) throw new Error('Release network unavailable');
     return { ok: true, json: async () => ({ tag_name: 'v9.8.7', assets: assets ? ['movim-Setup.exe', 'movim-macOS.zip', 'movim-linux.tar.gz'].map(name => ({ name, browser_download_url: `https://github.com/example/releases/download/v9.8.7/${name}` })) : [] }) };
   };
@@ -114,7 +114,7 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
   for (const link of fresh.document.querySelectorAll('[data-guide-en]')) assert.equal(link.getAttribute('href'), link.dataset.guideEn);
   fresh.click('button.language-toggle');
   assert.equal(fresh.document.querySelector('[data-docs-link]').getAttribute('href'), 'docs/README.html');
-  assert.match(fresh.document.querySelector('h1').textContent, /محیط تو/);
+  assert.match(fresh.document.querySelector('h1').textContent, /در یک ترمینال/);
   fresh.click('#tab-terminal');
   assert.equal(fresh.document.getElementById('panel-terminal').hidden, false);
   assert.equal(fresh.document.getElementById('panel-code').hidden, true);
@@ -156,6 +156,23 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
   assert.equal(docs.document.documentElement.lang, 'fa', 'a Persian URL must remain Persian regardless of the homepage preference');
   docs.click('a.language-toggle');
   assert.equal(docs.storage.get('movim-language'), 'en');
+  for (const file of ['index.html', 'docs-en/README.html']) {
+    const english = await runtime({ file, saved: 'en' });
+    english.click('[data-open-search]');
+    await english.settle();
+    const field = english.document.getElementById('doc-search');
+    field.value = 'installation';
+    field.dispatchEvent(new english.window.Event('input'));
+    assert.equal(english.document.querySelector('#search-results a').getAttribute('href'), (file === 'index.html' ? 'docs-en/' : './') + 'README.html#installation');
+    if (file === 'index.html') {
+      english.click('[data-close-search]');
+      english.click('button.language-toggle');
+      field.value = 'گیت';
+      english.click('[data-open-search]');
+      await english.settle();
+      assert.ok(english.document.querySelector('#search-results a[href^="docs/"]'));
+    }
+  }
   const failedSearch = await runtime({ searchOffline: true });
   failedSearch.click('[data-open-search]');
   await failedSearch.settle();

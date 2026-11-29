@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1
+
+- Launch Movim in its own tabbed terminal with a bundled Persian font, bidirectional text and adjustable opacity. The existing command-line launcher stays available.
+- Restore terminal input after a click, navigate with Ctrl+W, and search the website in the selected language. The green homepage now shows captures from the running editor.
+
 ## 2.0.0
 
 - Start the 2.x release series for Windows, macOS and Linux. This version carries forward the editor and updater from 1.1.30 without changing user configuration.

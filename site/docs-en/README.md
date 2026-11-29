@@ -10,11 +10,13 @@ Open `:Database` (Space r D), press a to add a connection, s to inspect its sche
 
 The website opens in Persian by default. Choose **EN** for English; the preference is saved for later visits. Documentation links follow the selected language. The **فارسی** link in this guide opens the complete Persian handbook: 20 chapters and five practical references, all preserved alongside the chapter index. The Persian handbook includes the detailed tutorials rather than only this English overview.
 
-Use `Ctrl+K`, `Cmd+K`, or `/` to search the full Persian handbook from either language. Search results remain in Persian and include content snippets and filenames. Arrow keys move between results, Enter opens a result, and Escape closes search. On mobile, use the search button and expandable chapter index. Document pages include heading permalinks, an on-page contents list, previous/next chapters, scrollable tables and code-copy buttons. The homepage has keyboard-accessible code, terminal and Git preview tabs. Webfonts are hosted with the site and respect reduced-motion preferences.
+Use `Ctrl+K`, `Cmd+K`, or `/` to search the guide in the current language. Results link to English sections or Persian chapters and include content snippets and filenames. Arrow keys move between results, Enter opens a result, and Escape closes search. On mobile, use the search button and expandable chapter index. Document pages include heading permalinks, an on-page contents list, previous/next chapters, scrollable tables and code-copy buttons. The homepage has keyboard-accessible code, terminal and Git preview tabs. Webfonts are hosted with the site and respect reduced-motion preferences.
 
 Stylesheets, scripts and the search index use content identifiers in their URLs so a new page does not reuse an incompatible cached script. Reload an already-open page after a deployment.
 
 ## Installation
+
+Open Movim from the application menu for the dedicated WezTerm window. Ctrl+Shift+T opens another editor tab. Persian shaping and the bundled DejaVuSansM Nerd Font Mono are configured automatically. Use `:MovimOpacity 80` for translucency and `:MovimOpacity 100` for an opaque window. The preference is shared across tabs in `~/.movim/terminal-opacity`. Run `movim .` to stay in your current terminal or `:MovimTerminal` to open the dedicated window. Windows installers bundle the terminal; macOS installs WezTerm through Homebrew and Linux x86_64 downloads it if missing. Other Linux architectures require native WezTerm.
 
 Download the latest files from the [movim website](../index.html#download) or [GitHub Releases](https://github.com/moeinparvizi/movim/releases).
 
@@ -86,6 +88,8 @@ Pause the mouse over a function, method or other symbol to see the language serv
 Angular `*.component.html` templates, HTML files under an `angular.json` project and inline `@Component` templates use a bundled Angular parser for control flow such as `@if`, bindings, calls and Material tags. The selected theme supplies the colors; completion and diagnostics still require the Angular language server and project dependencies. Parsers are bundled for Windows x64, macOS Intel/Apple Silicon and Linux x64/ARM64; unsupported architectures fall back to HTML highlighting.
 
 ## Tasks, terminals and debugging
+
+Click in the terminal panel to resume typing. Press `Ctrl+W`, then an arrow or `h`, `j`, `k`, `l` to focus an adjacent window.
 
 Use the task panel to run available project tasks and scripts. The terminal panel supports multiple sessions and split views. Debugging requires a configured debugger and project-specific setup.
 
