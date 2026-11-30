@@ -2,6 +2,8 @@
 
 movim is a customizable Neovim workspace for working with code in a terminal. This guide covers installation and everyday features.
 
+The start screen stays centered in each editor window when you resize it or open a panel.
+
 **Services and databases.** Open `:Services` (Space r S) to run project services, VS Code tasks and package scripts. Enter starts the selected item, o opens output, x stops it, and e edits `.movim/services.json`. Closing the panel leaves the process running.
 
 Open `:Database` (Space r D), press a to add a connection, s to inspect its schema, or Enter to write a query. In Normal mode press F5 or Ctrl-Enter to execute; q closes the result. Connections live in `.movim/databases.json`. SQLite uses Node 22.23.5 or later with node:sqlite and runs one statement per request. PostgreSQL, MySQL, MariaDB, SQL Server, MongoDB, Redis and ODBC presets require their clients (ODBC uses isql and a DSN). Configure noninteractive authentication outside the project. Each request opens a new session. For other engines choose Custom: supply a JSON array such as `["sqlite3","local.db"]` with the executable first. The client or adapter must read the query from stdin and print results; set the optional connection field `"schema": ".tables"` to enable schema inspection for this example.
@@ -212,21 +214,11 @@ Install Node and Mason's `js-debug-adapter`. Use `Space db` to toggle a breakpoi
 For browser debugging, start the development server yourself, select **Launch Chrome**, and provide its URL. Chrome and project source maps are required. Browser launch and interactive stepping have not been verified in this environment.
 
 
-## AI panel
+## Pi coding assistant
 
-The standard movim installers include the AI Panel. The source and pinned runtime remain in the repository's `ai/` directory. On macOS and Linux, installation prepares the runtime with npm.
+Movim bundles Pi Starline and Open TUI. Inside Pi, use `/starline` to configure the status line and `/open-tui` to change the terminal interface.
 
-Use `Space qn` to create a named workspace, `Space qr` to rename it, and `Space qt` to switch workspaces. The project checkpoint saves their names and split layouts. `Space wv` and `Space ws` split the editor into equally sized panes with their own file labels. Alt-clicking a definition reuses its existing editor pane or opens it in the current pane.
-
-The screen refreshes after a selection or panel closes, so its contents do not remain painted over the editor.
-
-Use `:AIConfigure` with your provider's endpoint, exact model ID, verified context size and an API-key environment-variable name. If the key is missing, a hidden prompt asks for it. `:AIKey` lets you enter or replace it without restarting, while no requests are running. It stays in the process environment for this session and is not saved to disk or command history. Re-enter it after restarting, or export the configured variable before launching. No credentials or model subscription are bundled. GapCode/Luna availability requires a compatible provider endpoint and your own access; the independent Luna code review is not a live-provider integration test.
-
-`Space aa` toggles the panel; Visual `Space ae` asks for a selection change in a new independent Pi tab; `Space af` attaches the current unsaved buffer. Use `:AIFile` to choose another file, `:AINew`, `:AISelect`, `:AIRename`, `:AICloseTab`, and `:AICancel` to manage chats. `:AIMove` and `:AIResize` place and size the panel. Mappings are configurable. Hiding the panel keeps conversations; closing a busy tab explicitly offers cancellation. Conversations are in-memory until editor exit.
-
-The full buffer snapshot and exact UTF-8 selection are sent as data. Only a validated response matching its request and snapshot may be reviewed with `:AIPreview`, applied with `:AIApply`, rejected with `:AIReject`, or refined with `:AIRevise`. Apply changes only the captured selection with one Undo and never saves the file. Any intervening buffer edit blocks Apply; `:AIRerun` returns to the source for explicit reselection. Character and line selections work; block selections are refused. Stale attachments require `:AIRefresh`; oversized context stops without truncation. Common secret-file paths are denied by a configurable path policy.
-
-Pi 0.73.1 is pinned with a lockfile and uses its official RPC protocol. Every tab runs a separate process in an empty directory with tools, extensions, skills, templates and project instruction discovery disabled. No project commands or tests run automatically. Acceptance tests use a fake adapter; integration tests use the actual pinned Pi runtime against a synthetic localhost HTTP provider. Full interactive macOS installation remains unverified on this Windows workstation; native headless checks run in CI. See the [Persian AI guide](../docs/AI-PANEL.html) for the complete workflow.
+Open Pi on the right with `Space a a`. `:AILogin` offers ChatGPT, Anthropic, OpenRouter, OpenCode or a custom endpoint (`:AIConfigure`). In Pi, use `/model` and Ctrl+S to set the default for future requests. `Space a e` opens the inline prompt; Enter requests a diff. Press y in the right panel to apply or n to reject. `Space a f` appends selected text to the Pi draft without sending.
 
 ## Release consistency and recovery
 

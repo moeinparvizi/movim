@@ -13,6 +13,9 @@ local function source()
   return buf
 end
 function M.prompt(snapshot, new_tab)
+  if M.config.model == '' and not M.config.adapter then
+    return M.login(function() M.prompt(snapshot, new_tab) end)
+  end
   -- Capture before the async input dialog, and revalidate before submitting.
   local target
   if not new_tab then target = sessions.current() end
@@ -23,6 +26,38 @@ function M.prompt(snapshot, new_tab)
     sessions.send(tab, prompt, snapshot, M.config)
     ui.open()
   end))
+end
+function M.login(after)
+  if M.logging_in then return vim.notify('ChatGPT sign-in already in progress.') end
+  for _, tab in ipairs(sessions.tabs) do assert(tab.status ~= 'processing', 'Finish or cancel active AI requests first') end
+  local dir = vim.fn.stdpath('state') .. '/movim-ai/chatgpt'
+  vim.fn.mkdir(dir, 'p', 448)
+  local pending = ''
+  M.logging_in = true
+  local job = vim.fn.jobstart({ M.config.node, M.config.root .. '/lua/movim_ai/login.mjs', dir }, {
+    cwd = dir, env = { NODE_OPTIONS = '', NODE_PATH = '', PI_OAUTH_CALLBACK_HOST = '127.0.0.1' },
+    on_stdout = function(_, lines)
+      pending = pending .. table.concat(lines, '\n')
+      local url = pending:match('^(https://auth%.openai%.com/oauth/authorize%?[^%s]+)\n')
+      if url then
+        pending = ''
+        local browser = vim.fn.has('win32') == 1 and { cmd = { vim.env.SystemRoot .. '/System32/rundll32.exe', 'url.dll,FileProtocolHandler' } } or nil
+        local _, err = vim.ui.open(url, browser)
+        if err then vim.notify('Could not open the default browser: check your browser settings.', vim.log.levels.ERROR) end
+      end
+    end,
+    on_exit = function(_, code)
+      M.logging_in = false
+      if code ~= 0 then return vim.notify('ChatGPT sign-in did not finish. Run :AILogin to retry; the browser must reach localhost:1455.', vim.log.levels.ERROR) end
+      local values = { provider = 'openai-codex', model = 'gpt-5.4', base_url = '', context_window = 272000 }
+      for _, tab in ipairs(sessions.tabs) do if tab.client then tab.client:close(); tab.client = nil end end
+      vim.fn.writefile({ vim.json.encode(values) }, M.settings_path)
+      M.config = vim.tbl_extend('force', M.config, values)
+      vim.notify('Signed in with ChatGPT. Ready to chat.')
+      if after then after() end
+    end,
+  })
+  if job <= 0 then M.logging_in = false; error('Could not start Node for ChatGPT sign-in') end
 end
 function M.attach(buf, new_tab)
   local s = editor.snapshot(buf)
@@ -165,6 +200,7 @@ function M.setup(options)
     if vim.api.nvim_buf_is_valid(r.snapshot.buf) then vim.cmd('wincmd p'); vim.api.nvim_set_current_buf(r.snapshot.buf) end
   end
   commands.AIConfigure = M.configure
+  commands.AILogin = function() M.login() end
   commands.AIKey = M.key
   commands.AIMove = function(opts) ui.move(opts.args) end
   commands.AIResize = function(opts) ui.resize(opts.args) end

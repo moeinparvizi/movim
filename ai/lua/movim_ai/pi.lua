@@ -1,4 +1,4 @@
-local M = { version = '0.73.1' }
+local M = { version = '1.7.0' }
 local uv = vim.uv
 function M.decoder(on_message, on_error)
   local pending, failed = '', false
@@ -26,8 +26,8 @@ end
 function M.new(config, tab_id)
   local client = { pending = {}, sequence = 0, closed = false, history = '', window = config.context_window }
   local root = config.root
-  local cli = root .. '/runtime/node_modules/@mariozechner/pi-coding-agent/dist/cli.js'
-  local package = root .. '/runtime/node_modules/@mariozechner/pi-coding-agent/package.json'
+  local cli = root .. '/runtime/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js'
+  local package = root .. '/runtime/node_modules/@earendil-works/pi-coding-agent/package.json'
   assert(vim.fn.filereadable(package) == 1, 'Pinned Pi runtime missing; run the AI installer first')
   assert(vim.json.decode(table.concat(vim.fn.readfile(package), '\n')).version == M.version, 'Pi version mismatch; reinstall the pinned runtime')
   assert(config.model ~= '', 'Configure a model first: :AIConfigure (or vim.g.movim_ai)')
@@ -38,7 +38,7 @@ function M.new(config, tab_id)
     assert(config.base_url:match('^https://') or config.base_url:match('^http://localhost[:/]') or config.base_url:match('^http://127%.0%.0%.1[:/]'), 'Use HTTPS or a loopback endpoint')
     assert(config.api_key_env:match('^[A-Z][A-Z0-9_]*$'), 'api_key_env must name an environment variable, never a shell command')
     assert(vim.env[config.api_key_env] and vim.env[config.api_key_env] ~= '', 'Enter your API key with :AIKey, or set environment variable ' .. config.api_key_env)
-    local provider = { baseUrl = config.base_url, api = config.api, apiKey = config.api_key_env,
+    local provider = { baseUrl = config.base_url, api = config.api, apiKey = '$' .. config.api_key_env,
       models = { { id = config.model, name = config.model, reasoning = false, input = { 'text' },
         contextWindow = config.context_window, maxTokens = config.output_tokens, cost = { input = 0, output = 0, cacheRead = 0, cacheWrite = 0 } } } }
     vim.fn.writefile({ vim.json.encode({ providers = { [config.provider] = provider } }) }, folder .. '/models.json')
@@ -94,6 +94,11 @@ function M.new(config, tab_id)
     function(reason) vim.schedule(function() fail(reason) end) end)
   local env = vim.fn.environ()
   env.PI_CODING_AGENT_DIR = folder
+  if config.provider == 'openai-codex' and config.base_url == '' then
+    env.PI_CODING_AGENT_DIR = vim.fn.stdpath('state') .. '/movim-ai/chatgpt'
+    assert(vim.fn.filereadable(env.PI_CODING_AGENT_DIR .. '/auth.json') == 1, 'Sign in with :AILogin first')
+    vim.fn.writefile({ vim.json.encode({ compaction = { enabled = false }, retry = { enabled = false }, packages = {} }) }, env.PI_CODING_AGENT_DIR .. '/settings.json')
+  end
   -- Disable Node startup hooks inherited from unrelated developer shells.
   env.NODE_OPTIONS, env.NODE_PATH = nil, nil
   local environment = {}

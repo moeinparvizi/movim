@@ -90,7 +90,7 @@ if (-not $WindowsOnly) {
 
 if (-not $MacOnly) {
   & "$PSScriptRoot/../lua/movim-terminal/prepare-terminal.ps1" -ToolsDir (Join-Path $workspace '.tools')
-  if (-not (Test-Path (Join-Path $workspace 'neovim/ai/runtime/node_modules/@mariozechner/pi-coding-agent/package.json'))) { throw 'Install AI runtime dependencies with npm ci in neovim/ai/runtime before building.' }
+  if (-not (Test-Path (Join-Path $workspace 'neovim/ai/runtime/node_modules/@earendil-works/pi-coding-agent/package.json'))) { throw 'Install AI runtime dependencies with npm ci in neovim/ai/runtime before building.' }
   & tar.exe -cf (Join-Path $workspace 'neovim/ai/dist/pi-runtime.tar') -C (Join-Path $workspace 'neovim/ai/runtime') node_modules
   if ($LASTEXITCODE -ne 0) { throw 'Could not package AI runtime.' }
   $compiler = Join-Path $workspace '.tools/innosetup/ISCC.exe'

@@ -1,0 +1,155 @@
+local M = {}
+local api, editor = vim.api, require('movim_ai.editor')
+local root = vim.fn.fnamemodify(debug.getinfo(1, 'S').source:sub(2), ':p:h:h:h')
+local cli = root .. '/runtime/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js'
+local dir = vim.fn.stdpath('state') .. '/movim-ai/chatgpt'
+local env = { PI_CODING_AGENT_DIR = dir }
+local right = require('movim_ai.right')
+local chat, login, inbox, serial
+local function argv(args)
+  assert(vim.fn.filereadable(cli) == 1, 'Install the bundled Pi runtime first')
+  return vim.list_extend({ 'node', cli }, args)
+end
+local function show(buf)
+  right.show(buf)
+  vim.cmd('startinsert')
+end
+local function terminal(args, extra, done)
+  local buf = api.nvim_create_buf(false, true)
+  local win = right.show(buf)
+  local opts = { term = true, env = vim.tbl_extend('force', env, extra),
+    on_exit = function(_, code) vim.schedule(function()
+      if api.nvim_buf_is_valid(buf) then vim.b[buf].pi_exit = code end
+      done(code, buf)
+    end) end }
+  local command = argv(args)
+  local job
+  if vim.fn.has('win32') == 1 then
+    local function send(value) if job then vim.fn.chansend(job, vim.json.encode(value) .. '\n') end end
+    local channel = api.nvim_open_term(buf, { on_input = function(_, _, _, data) send(data) end })
+    local pending = ''
+    opts.term = nil
+    opts.on_stdout = function(_, lines)
+      lines[1] = pending .. lines[1]
+      pending = table.remove(lines)
+      for _, line in ipairs(lines) do
+        local ok, data = pcall(vim.json.decode, line)
+        if ok and api.nvim_buf_is_valid(buf) then api.nvim_chan_send(channel, data) end
+      end
+    end
+    command = vim.list_extend({ command[1], root .. '/lua/movim_ai/pty.cjs', tostring(api.nvim_win_get_width(win)), tostring(api.nvim_win_get_height(win)) }, vim.list_slice(command, 2))
+    api.nvim_create_autocmd('WinResized', { callback = function()
+      if not api.nvim_buf_is_valid(buf) or vim.b[buf].pi_exit ~= nil then return true end
+      local visible = vim.fn.bufwinid(buf)
+      if visible ~= -1 then send({ cols = api.nvim_win_get_width(visible), rows = api.nvim_win_get_height(visible) }) end
+    end })
+    api.nvim_create_autocmd('BufWipeout', { buffer = buf, once = true, callback = function() if job then pcall(vim.fn.jobstop, job) end end })
+  end
+  job = vim.fn.jobstart(command, opts)
+  assert(job > 0, 'Could not start Pi')
+  vim.bo[buf].bufhidden = 'hide'
+  vim.cmd('startinsert')
+  return buf
+end
+local function custom()
+  vim.fn.mkdir(dir, 'p', 448)
+  local path = dir .. '/models.json'
+  if vim.fn.filereadable(path) == 0 then
+    vim.fn.writefile({ '{', '  "providers": {', '    "my-provider": {', '      "baseUrl": "https://example.com/v1",', '      "api": "openai-completions",', '      "apiKey": "$MY_AI_KEY",', '      "models": [{ "id": "your-model-id" }]', '    }', '  }', '}' }, path)
+  end
+  vim.cmd.edit(vim.fn.fnameescape(path))
+  vim.notify('Set your endpoint and model, save, then /reload and /model in Pi.')
+end
+function M.login(after)
+  if login and api.nvim_buf_is_valid(login) then return show(login) end
+  local providers = { { 'ChatGPT', 'openai-codex' }, { 'Claude / Anthropic', 'anthropic' }, { 'OpenRouter', 'openrouter' }, { 'OpenCode Zen', 'opencode' }, { 'OpenCode Go', 'opencode-go' }, { 'Custom endpoint' } }
+  vim.ui.select(providers, { prompt = 'Connect Pi to', format_item = function(item) return item[1] end }, function(choice)
+  if not choice then return end
+  if not choice[2] then return custom() end
+  login = terminal({ 'auth', 'login', choice[2] }, {}, function(code, buf)
+    login = nil
+    if code ~= 0 then return vim.notify('Pi sign-in did not finish. See the terminal for details.', vim.log.levels.WARN) end
+    if api.nvim_buf_is_valid(buf) then api.nvim_buf_delete(buf, { force = true }) end
+    if after then after() else M.open() end
+  end)
+  end)
+end
+local function ready(action)
+  vim.fn.mkdir(dir, 'p', 448)
+  action()
+end
+function M.open(append)
+  ready(function()
+    if not chat or not api.nvim_buf_is_valid(chat) then
+      inbox, serial = vim.fn.tempname(), 0
+      vim.fn.mkdir(inbox, 'p', 448)
+      local queue = inbox
+      local modules = root .. '/runtime/node_modules/'
+      chat = terminal({ '--theme', root .. '/lua/movim_ai/movim-green.json', '--use-theme', 'movim-green',
+        '-e', modules .. 'pi-starline/extensions/starline/index.ts', '-e', modules .. 'pi-open-tui/extensions/open-tui/index.ts',
+        '-e', root .. '/lua/movim_ai/selection.mjs' }, { MOVIM_PI_INBOX = queue }, function(code, buf)
+        if chat == buf then chat = nil end
+        vim.fn.delete(queue, 'rf')
+        if code ~= 0 then vim.notify('Pi exited (' .. code .. '). Check the terminal output.', vim.log.levels.ERROR) end
+      end)
+    else show(chat) end
+    if append then
+      serial = serial + 1
+      local path = inbox .. '/' .. string.format('%09d', serial)
+      assert(vim.fn.writefile({ vim.json.encode(append) }, path .. '.tmp') == 0 and vim.fn.rename(path .. '.tmp', path .. '.json') == 0, 'Could not append selection')
+    end
+  end)
+end
+local function line()
+  local row = api.nvim_win_get_cursor(0)[1]
+  return editor.capture(api.nvim_get_current_buf(), { row - 1, 0, row, 0 }, 'line')
+end
+local function edit(snapshot)
+  local buf = api.nvim_create_buf(false, true)
+  local source = api.nvim_get_current_win()
+  local row = snapshot.kind == 'line' and snapshot.range[3] - 1 or snapshot.range[3]
+  local win = api.nvim_open_win(buf, true, { relative = 'win', win = source, bufpos = { row, 0 }, row = 1, col = 0,
+    width = math.max(1, math.min(64, api.nvim_win_get_width(source) - 2)), height = 2, border = 'rounded', title = ' Pi · change this code ', style = 'minimal' })
+  vim.bo[buf].bufhidden = 'wipe'
+  local function close() if api.nvim_win_is_valid(win) then api.nvim_win_close(win, true) end end
+  vim.keymap.set({ 'n', 'i' }, '<Esc>', close, { buffer = buf })
+  vim.keymap.set({ 'n', 'i' }, '<CR>', function()
+    local prompt = table.concat(api.nvim_buf_get_lines(buf, 0, -1, true), '\n')
+    if not prompt:match('%S') then return end
+    close()
+    ready(function()
+      local current, reason = editor.current(snapshot)
+      if not current then return vim.notify(reason, vim.log.levels.WARN) end
+      local data = vim.json.encode({ instruction = prompt, language = snapshot.language, selection = snapshot.original })
+      vim.notify('Pi is editing the selection…')
+      vim.system(argv({ '-p', '--no-session', '--no-tools', '--no-extensions', '--no-skills', '--no-context-files',
+        '--system-prompt', 'Edit only the supplied selection as requested. Return only JSON with a string field replacement. Preserve indentation.' }),
+        { stdin = data, text = true, env = env, cwd = dir, timeout = 120000 }, vim.schedule_wrap(function(result)
+          if result.code ~= 0 then return vim.notify('Pi: ' .. vim.trim(result.stderr or ''):sub(-600) .. ' (choose a model with /model in Pi)', vim.log.levels.ERROR) end
+          local ok, value = pcall(vim.json.decode, vim.trim(result.stdout))
+          if not ok or type(value) ~= 'table' or type(value.replacement) ~= 'string' then return vim.notify('Pi returned no valid edit; source untouched.', vim.log.levels.WARN) end
+          local fresh, why = editor.current(snapshot)
+          if not fresh then return vim.notify(why, vim.log.levels.WARN) end
+          right.review(snapshot, value.replacement)
+        end))
+    end)
+  end, { buffer = buf })
+  vim.cmd('startinsert')
+end
+function M.setup()
+  local function command(name, fn, opts) api.nvim_create_user_command(name, fn, opts or {}) end
+  local function selected() local value = editor.visual(); vim.cmd('normal! ' .. string.char(27)); return value end
+  local function append(value) M.open(value.original .. '\n') end
+  for _, name in ipairs({ 'AIChat', 'AIPanel' }) do command(name, function() M.open() end) end
+  command('AILogin', function() M.login() end)
+  command('AIConfigure', custom)
+  for name, action in pairs({ AISelection = edit, AIAttach = append }) do
+    command(name, function(opts) action(opts.range > 0 and editor.capture(api.nvim_get_current_buf(), { opts.line1 - 1, 0, opts.line2, 0 }, 'line') or line()) end, { range = true })
+  end
+  vim.keymap.set('n', '<leader>aa', function() M.open() end, { desc = 'Open Pi' })
+  for key, action in pairs({ ['<leader>ae'] = edit, ['<leader>af'] = append }) do
+    vim.keymap.set('n', key, function() action(line()) end, { desc = action == edit and 'Pi: edit this line' or 'Pi: append this line' })
+    vim.keymap.set('x', key, function() action(selected()) end, { desc = action == edit and 'Pi: edit selection' or 'Pi: append selection' })
+  end
+end
+return M

@@ -29,7 +29,7 @@ if ($LASTEXITCODE -ne 0) { throw 'AI config mismatch.' }
 & $node "$PSScriptRoot/zip.cjs" $package "$PSScriptRoot/dist/movim-AI-macOS.zip"
 if ($LASTEXITCODE -ne 0) { throw 'AI macOS archive failed.' }
 if (-not $MacOnly) {
-  $piPackage = "$PSScriptRoot/runtime/node_modules/@mariozechner/pi-coding-agent/package.json"
+  $piPackage = "$PSScriptRoot/runtime/node_modules/@earendil-works/pi-coding-agent/package.json"
   if (-not (Test-Path $piPackage) -or (Get-Content $piPackage -Raw | ConvertFrom-Json).version -ne $manifest.pi) { throw 'Run npm ci --ignore-scripts inside ai/runtime first.' }
   & tar.exe -cf "$PSScriptRoot/dist/pi-runtime.tar" -C "$PSScriptRoot/runtime" node_modules
   if ($LASTEXITCODE -ne 0) { throw 'Pi runtime archive failed.' }

@@ -42,7 +42,7 @@ require("utils.updates").setup()
 local ai_root = vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h") .. "/ai"
 if vim.fn.filereadable(ai_root .. "/lua/movim_ai/init.lua") == 1 then
   vim.opt.runtimepath:prepend(ai_root)
-  require("movim_ai").setup()
+  require("movim_ai.native").setup()
 end
 
 -- Load persisted colorscheme (see lua/config/theme.lua + <leader>ut)

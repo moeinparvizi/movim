@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.2
+
+- Open native Pi on the right with Starline and Open TUI. Review inline edits before applying them, or append selected code to a draft.
+- Center the dashboard in each editor window and introduce a Murphy-inspired green terminal homepage.
+
 ## 2.0.1
 
 - Launch Movim in its own tabbed terminal with a bundled Persian font, bidirectional text and adjustable opacity. The existing command-line launcher stays available.

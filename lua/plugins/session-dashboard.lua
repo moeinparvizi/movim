@@ -9,10 +9,9 @@ return {
     event = "VimEnter",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = {
-      theme = "doom",
+      theme = "movim",
       hide = { tabline = false },
       config = {
-        vertical_center = true,
         header = {
           [[  __  __  _____ __      __ ___ __  __ ]],
           [[ |  \/  |/ _ \ \/ /\ / /|_ _|  \/  |]],
@@ -36,16 +35,6 @@ return {
       },
     },
     config = function(_, opts)
-      -- Dashboard's default uses the whole terminal width even in a split.
-      require("dashboard.utils").center_align = function(lines)
-        local width = vim.api.nvim_win_get_width(0)
-        local result = {}
-        for _, line in ipairs(lines) do
-          local padding = math.max(0, math.floor((width - vim.fn.strdisplaywidth(line)) / 2))
-          result[#result + 1] = (" "):rep(padding) .. line
-        end
-        return result
-      end
       local dashboard = require('dashboard')
       -- The plugin drops its options after leaving the dashboard. Its async
       -- disk-cache callback can then render into a deleted/replaced buffer

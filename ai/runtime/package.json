@@ -2,6 +2,13 @@
   "name": "movim-ai-pi-runtime",
   "private": true,
   "version": "1.0.0",
-  "description": "Pinned, isolated Pi RPC runtime for movim AI Panel",
-  "dependencies": { "@mariozechner/pi-coding-agent": "0.73.1" }
+  "description": "Pi interactive coding agent for Movim",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.7.0",
+    "pi-open-tui": "0.4.7",
+    "pi-starline": "0.14.0"
+  },
+  "optionalDependencies": {
+    "node-pty": "1.1.0"
+  }
 }

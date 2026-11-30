@@ -31,9 +31,9 @@
     <section class="hero wrap">
       <div class="hero-copy">
         <div class="release-pill"><span class="status-dot" aria-hidden="true"></span><span class="mono">MOVIM / NEOVIM</span><span class="pill-version">v<!-- version --></span></div>
-        <p class="hero-label" data-en="An open-source code editor">ویرایشگر متن‌باز موویم</p>
+        <p class="hero-label" dir="ltr">:colorscheme murphy <span aria-hidden="true">▍</span></p>
         <h1><span data-en="Your project,">پروژه‌ات،</span><br><span class="hero-accent" data-en="in one terminal.">در یک ترمینال.</span></h1>
-        <p class="hero-lead" data-en="Search across folders, edit a match in place, then run your project. Movim brings the whole workflow into Neovim.">بین پوشه‌ها جست‌وجو کن، همان‌جا کد را تغییر بده و پروژه را اجرا کن. موویم این ابزارها را در یک محیط Neovim کنار هم می‌آورد.</p>
+        <p class="hero-lead" data-en="The keys you know from Vim, with Pi beside your code. Select a line, ask for a change, and review the diff before it touches your buffer.">کلیدهای آشنای Vim، با Pi کنار کدت. یک خط را انتخاب کن، تغییری که می‌خواهی را بنویس و قبل از اعمال، تفاوت دو نسخه را ببین.</p>
         <div class="hero-actions">
           <a class="button" href="#download"><span data-en="Get movim">دریافت movim</span><span aria-hidden="true">↓</span></a>
           <a class="button button-ghost" href="docs/README.html" data-docs-link><span class="mono" aria-hidden="true">&gt;_</span><span data-en="Read the docs">راهنمای کامل فارسی</span></a>
@@ -42,7 +42,7 @@
         <p class="hero-footnote"><span class="status-dot" aria-hidden="true"></span><span data-en="Open source. Keyboard first. Yours to configure.">متن‌باز. کیبورد‌محور. قابل شخصی‌سازی.</span></p>
       </div>
       <section class="capture-gallery" aria-label="Movim">
-        <div class="capture-heading"><span class="mono" dir="ltr">MOVIM / 2.0</span><strong data-en="Inside the editor">داخل ادیتور</strong></div>
+        <div class="capture-heading"><span class="mono" dir="ltr">[ NORMAL ]</span><strong data-en="Inside the editor">داخل ادیتور</strong></div>
         <div class="capture-tabs" role="tablist" aria-label="Movim"><button type="button" role="tab" id="tab-code" data-preview="code" aria-controls="panel-code" aria-selected="true" tabindex="0" data-en="Code">کد</button><button type="button" role="tab" id="tab-terminal" data-preview="terminal" aria-controls="panel-terminal" aria-selected="false" tabindex="-1" data-en="Terminal">ترمینال</button><button type="button" role="tab" id="tab-git" data-preview="git" aria-controls="panel-git" aria-selected="false" tabindex="-1" data-en="Git diff">تغییرات Git</button></div>
         <figure id="panel-code" class="capture-panel" role="tabpanel" aria-labelledby="tab-code"><a href="media/code.png" aria-labelledby="caption-code"><img width="1040" height="648" src="media/code.png" alt="Code — movim"></a><figcaption id="caption-code"><span data-en="Editing Movim’s own term.lua">ویرایش فایل term.lua از سورس موویم</span><small data-en="Full size ↗">اندازهٔ اصلی ↗</small></figcaption></figure>
         <figure id="panel-terminal" class="capture-panel" role="tabpanel" aria-labelledby="tab-terminal" hidden><a href="media/terminal.png" aria-labelledby="caption-terminal"><img width="1040" height="648" src="media/terminal.png" alt="Terminal — movim"></a><figcaption id="caption-terminal"><span data-en="Commit history in the built-in terminal">تاریخچهٔ کامیت‌ها در پنل ترمینال</span><small data-en="Full size ↗">اندازهٔ اصلی ↗</small></figcaption></figure>
@@ -51,6 +51,10 @@
     </section>
     <div class="platform-strip wrap"><span class="mono">PLATFORMS</span><span>Windows <small>x64</small></span><span>macOS <small>Apple Silicon / Intel</small></span><span>Linux <small>x86_64 / ARM64</small></span><a href="https://github.com/moeinparvizi/movim"><span class="status-dot" aria-hidden="true"></span>100% open source ↗</a></div>
     <section class="section wrap" id="features">
+      <div class="pi-workflow">
+        <header><span class="mono" dir="ltr">:AISelection</span><h2 data-en="From a line to a diff">از یک خط تا یک تغییر</h2></header>
+        <ol><li><kbd>Space a e</kbd><span data-en="Select code and describe the edit below it.">زیر کد انتخاب‌شده، تغییر را توضیح بده.</span></li><li><kbd>Δ</kbd><span data-en="Read Pi’s proposal in the right pane.">پیشنهاد Pi را در پنل راست ببین.</span></li><li><kbd>y / n</kbd><span data-en="Apply or reject. Your buffer is yours.">تغییر را اعمال کن یا کنار بگذار.</span></li></ol>
+      </div>
       <div class="section-heading"><div><p class="eyebrow" dir="ltr">01 / THE TOOLKIT</p><h2 data-en="A terminal. An entire workspace.">یک ترمینال. تمام ابزار کارت.</h2></div><p data-en="The tools you reach for, without leaving your editor.">ابزارهایی که هر روز لازم داری، همان‌جایی که کد می‌زنی.</p></div>
       <div class="feature-grid">
         <article class="feature-card feature-wide"><div class="card-number">01 <span>INTELLIGENCE</span></div><h3 data-en="Less guessing. Better code.">کدت را می‌فهمد.</h3><p data-en="Completion, live templates and file or line formatting. Type log and press Tab, then move through editable fields. Keep custom templates in your project's .movim folder.">تکمیل هوشمند، لایو تمپلیت و فرمت فایل یا خط. بنویس log و Tab بزن، بعد جای‌خالی‌ها را پر کن؛ قالب‌های دلخواهت در پوشهٔ .movim همان پروژه می‌مانند.</p><span class="key-hint"><kbd>g</kbd><kbd>d</kbd><span data-en="Go to definition">رفتن به تعریف</span></span></article>
