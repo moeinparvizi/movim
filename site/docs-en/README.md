@@ -216,6 +216,8 @@ For browser debugging, start the development server yourself, select **Launch Ch
 
 ## Pi coding assistant
 
+`Space a a` toggles the right sidebar. The **Pi** tab continues the latest chat in the current directory; use `/resume` for older chats. Scroll over the conversation to keep the composer in place. Press `Space a e` on a line or selection to ask a question or request an edit. Results appear in **Inline**. Press `y` to apply or `n` to reject; the pane stays open. **Model** (`:AIModel`) selects the inline model. **History** (`:AIHistory`) restores this directory’s inline requests and results from `~/.movim/ai`. Proposals from previous editor sessions are read-only.
+
 Movim bundles Pi Starline and Open TUI. Inside Pi, use `/starline` to configure the status line and `/open-tui` to change the terminal interface.
 
 Open Pi on the right with `Space a a`. `:AILogin` offers ChatGPT, Anthropic, OpenRouter, OpenCode or a custom endpoint (`:AIConfigure`). In Pi, use `/model` and Ctrl+S to set the default for future requests. `Space a e` opens the inline prompt; Enter requests a diff. Press y in the right panel to apply or n to reject. `Space a f` appends selected text to the Pi draft without sending.

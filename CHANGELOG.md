@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.3
+
+- Switch between Pi chat and inline results in the right sidebar. Scroll long chats without moving the composer, and toggle the sidebar without losing the draft.
+- Choose the inline model per project, keep the review open after accepting or rejecting an edit, and reopen saved answers and edit history after restarting Movim.
+
 ## 2.0.2
 
 - Open native Pi on the right with Starline and Open TUI. Review inline edits before applying them, or append selected code to a draft.
