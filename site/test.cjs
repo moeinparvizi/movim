@@ -114,7 +114,7 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
   for (const link of fresh.document.querySelectorAll('[data-guide-en]')) assert.equal(link.getAttribute('href'), link.dataset.guideEn);
   fresh.click('button.language-toggle');
   assert.equal(fresh.document.querySelector('[data-docs-link]').getAttribute('href'), 'docs/README.html');
-  assert.match(fresh.document.querySelector('h1').textContent, /در یک ترمینال/);
+  assert.match(fresh.document.querySelector('h1').textContent, /در ترمینال خودت/);
   fresh.click('#tab-terminal');
   assert.equal(fresh.document.getElementById('panel-terminal').hidden, false);
   assert.equal(fresh.document.getElementById('panel-code').hidden, true);

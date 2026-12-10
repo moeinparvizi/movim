@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.4
+
+- Keep Persian phrases readable while editing and across wrapped screen rows. Display half-spaces, vowel marks and Persian decimal numbers without changing stored text.
+- Refresh the bilingual homepage with a mixed-script code example and clearer CLI and desktop entry points.
+
 ## 2.0.3
 
 - Switch between Pi chat and inline results in the right sidebar. Scroll long chats without moving the composer, and toggle the sidebar without losing the draft.

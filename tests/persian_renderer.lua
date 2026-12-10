@@ -9,7 +9,7 @@ display.setup()
 assert(vim.o.termbidi, "Saved terminal renderer must survive setup")
 vim.cmd("PersianRenderer editor")
 assert(not vim.o.termbidi)
-assert(vim.fn.readfile(path)[1] == "editor")
+assert(vim.fn.readfile(vim.fn.glob(path .. "-*", false, true)[1])[1] == "editor")
 local before = vim.o.termbidi
 assert(not pcall(display.set_renderer, "invalid", true))
 assert(vim.o.termbidi == before)

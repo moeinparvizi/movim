@@ -119,7 +119,7 @@ The theme gallery uses a compact code sample for smaller windows. When pasting m
 
 `F9` switches the bundled Persian keyboard in insert mode, and `Space ur` toggles the current window direction. Persian shaping and mixed right-to-left/left-to-right text depend on Neovim, the terminal and font; correct rendering in every terminal cannot be guaranteed.
 
-movim also applies a display-only correction to common Persian and Arabic runs on left-to-right code lines. It preserves the original file text. The logical text is revealed while the cursor is inside a run; use `:PersianDisplayToggle` or `Space uP` to toggle the correction. It is not full BiDi support: lines containing ZWNJ, diacritics, Arabic-script digits or directional controls are skipped, as are terminal, wrapped, diff, right-to-left and termbidi windows. A font with Arabic Presentation Forms is required. The package includes DejaVuSansM Nerd Font Mono, which covers both the tested Persian forms and Nerd Font icons; select it as the terminal font. The Windows installer registers it for the current user. The macOS and Linux installers also install the included font files for the current user.
+Movim displays common Persian phrases, including half-spaces, vowel marks and Persian decimal numbers, without changing file text. Renderer preferences are scoped to the terminal host. Editor correction requires a font with Arabic Presentation Forms. It highlights the edited character in visual order and reorders wrapped rows separately. It skips Visual selections, direction controls, terminal buffers, diff and right-to-left windows.
 
 ## Updates
 
