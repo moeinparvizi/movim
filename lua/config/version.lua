@@ -1,2 +1,2 @@
 -- Set this to the version shipped in each release and installer.
-return '2.0.5'
+return '2.0.6'
