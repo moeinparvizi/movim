@@ -317,11 +317,11 @@ function M.queue()
     M.save()
   end))
 end
-local function restore_layout(node, win, buffers, leaves)
+local function restore_layout(node, win, buffers, leaves, resize_height)
   if node.kind == 'leaf' then
     local buf = buffers[node.buffer]
     if buf then api.nvim_win_set_buf(win, buf) end
-    leaves[#leaves + 1] = { win = win, node = node }
+    leaves[#leaves + 1] = { win = win, node = node, resize_height = resize_height }
     return
   end
   local windows = { win }
@@ -330,7 +330,9 @@ local function restore_layout(node, win, buffers, leaves)
     vim.cmd(node.kind == 'row' and 'belowright vsplit' or 'belowright split')
     windows[i] = api.nvim_get_current_win()
   end
-  for i, child in ipairs(node.children) do restore_layout(child, windows[i], buffers, leaves) end
+  for i, child in ipairs(node.children) do
+    restore_layout(child, windows[i], buffers, leaves, resize_height or (node.kind == 'col' and i < #windows))
+  end
 end
 function M.open(path, options)
   options = options or {}; path = normalize(path)
@@ -400,7 +402,7 @@ function M.open(path, options)
     if tabs[state.selected or 1] then api.nvim_set_current_tabpage(tabs[state.selected or 1]) end
     for _, leaf in ipairs(leaves) do
       pcall(api.nvim_win_set_width, leaf.win, leaf.node.width)
-      pcall(api.nvim_win_set_height, leaf.win, leaf.node.height)
+      if leaf.resize_height then pcall(api.nvim_win_set_height, leaf.win, leaf.node.height) end
       api.nvim_win_call(leaf.win, function() vim.wo.wrap = leaf.node.wrap or false; vim.fn.winrestview(leaf.node.view or {}) end)
     end
     if api.nvim_buf_is_valid(empty) and #vim.fn.win_findbuf(empty) == 0 then api.nvim_buf_delete(empty, { force = true }) end

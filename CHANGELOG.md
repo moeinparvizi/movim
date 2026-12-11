@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.5
+
+- Correct Persian display in search prompts and terminal panels; preserve embedded Latin words and dotted numbers in common Persian phrases.
+- Reclaim terminal space on workspace restore and dismiss edited Find Files/Grep previews when returning to the editor.
+
 ## 2.0.4
 
 - Keep Persian phrases readable while editing and across wrapped screen rows. Display half-spaces, vowel marks and Persian decimal numbers without changing stored text.

@@ -41,8 +41,21 @@ end
 local function digit(cp)
   return (cp >= 0x30 and cp <= 0x39) or (cp >= 0x660 and cp <= 0x669) or (cp >= 0x6f0 and cp <= 0x6f9)
 end
+local function number_separator(chars, index)
+  local cp = chars[index].cp
+  return (cp == 0x2e or cp == 0x2c or cp == 0x3a or cp == 0x66b or cp == 0x66c)
+    and chars[index-1] and digit(chars[index-1].cp) and chars[index+1] and digit(chars[index+1].cp)
+end
 local function separator(ch)
   return ch and (ch.text == " " or ch.cp == 0x200c or ch.cp == 0x60c or ch.cp == 0x61b or ch.cp == 0x61f or ch.cp == 0x66b or ch.cp == 0x66c)
+end
+local function latin_word(chars, index)
+  if not chars[index].text:match('^[A-Za-z]$') then return end
+  local stop = index
+  while chars[stop+1] and chars[stop+1].text:match('^[A-Za-z0-9_]$') do stop = stop + 1 end
+  local following = stop + 1
+  while chars[following] and chars[following].text == ' ' do following = following + 1 end
+  if chars[following] and chars[following].form then return stop end
 end
 local function safe_line(chars)
   for _, ch in ipairs(chars) do
@@ -79,13 +92,21 @@ local function render(chars, first, last, cursor)
       local index = join_before and join_after and 4 or join_before and 2 or join_after and 3 or 1
       out[#out + 1] = vim.fn.nr2char(c.form[index] or c.form[1] or c.cp) .. (c.marks or "")
       i = i + 1
+    elseif c.text:match('^[A-Za-z]$') then
+      local word = {}
+      repeat
+        if cursor and cursor == chars[i].byte then digit_offset = #word end
+        word[#word+1] = chars[i].text
+        i = i + 1
+      until i > last or not chars[i].text:match('^[A-Za-z0-9_]$')
+      out[#out+1] = table.concat(word)
     elseif digit(c.cp) then
       local number = {}
       repeat
         if cursor and cursor >= chars[i].byte and cursor < chars[i].byte + #chars[i].text then digit_offset = #number end
         number[#number + 1] = chars[i].text
         i = i + 1
-      until i > last or not (digit(chars[i].cp) or ((chars[i].cp == 0x66b or chars[i].cp == 0x66c) and chars[i+1] and digit(chars[i+1].cp)))
+      until i > last or not (digit(chars[i].cp) or number_separator(chars, i))
       out[#out + 1] = table.concat(number)
     elseif c.cp == 0x200c then
       i = i + 1
@@ -122,12 +143,14 @@ function M.runs(line, cursor, screenrow)
       local first = i
       i = i + 1
       while i <= #chars do
-        if chars[i].form or digit(chars[i].cp) then
+        if chars[i].form or digit(chars[i].cp) or number_separator(chars, i) then
           i = i + 1
         elseif separator(chars[i]) then
           i = i + 1
         else
-          break
+          local stop = latin_word(chars, i)
+          if not stop then break end
+          i = stop + 1
         end
       end
       local last = i - 1
@@ -169,7 +192,7 @@ function M.setup()
     on_win = function(_, win, buf)
       local mode = vim.api.nvim_get_mode().mode
       if not enabled or mode:match("^[vV\22sS\19]") or vim.o.termbidi or not vim.o.arabicshape or not vim.api.nvim_buf_is_loaded(buf) then return false end
-      if (vim.bo[buf].buftype ~= "" and vim.bo[buf].buftype ~= "nofile") or vim.wo[win].rightleft or vim.wo[win].diff then return false end
+      if not vim.tbl_contains({ "", "nofile", "prompt", "terminal" }, vim.bo[buf].buftype) or vim.wo[win].rightleft or vim.wo[win].diff then return false end
       return true
     end,
     on_line = function(_, win, buf, row)

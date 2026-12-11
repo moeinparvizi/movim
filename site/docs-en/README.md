@@ -151,6 +151,8 @@ Run `:checkhealth`, `:LspInfo` and `:ConformInfo` when diagnosing tools. Install
 
 Use `:PersianRenderer terminal` only with a terminal that provides bidi shaping and ordering. This disables movim's visual overlay and Neovim's Arabic shaping through `termbidi`, so the terminal receives logical Unicode. The selection is saved for subsequent sessions. Use `:PersianRenderer editor` to restore movim's limited display correction. The file contents are unchanged.
 
+Editor rendering also covers search prompts and terminal panels. Common Persian phrases can contain Latin words and dotted version numbers without reversing those tokens. The terminal font must include Persian glyphs.
+
 For Windows Terminal 1.18, the legacy DirectWrite renderer can be selected with `"experimental.useAtlasEngine": false` in the profile. Open a new profile instance after changing the engine. Do not assume this legacy engine option is available in newer versions. A suitable font alone cannot fix text that is reordered twice. The legacy-terminal combination requires visual verification on the target terminal.
 
 
@@ -186,6 +188,8 @@ Hidden clean buffers remain unloaded during restoration, deferring their disk re
 Find Files and Grep separately remember the last query, search folders (Ctrl+D) and exclusion globs (Ctrl+X), including across application restarts. In the folder popup, choose **Add folder…** to add directories, **Remove** to remove an entry, then **Apply folders**. Multiple directories may include folders outside the project. Remove the project root to restrict searching to selected subfolders; cancelling preserves the previous scope. Clearing a value persists the empty value. Buffer Find and Replace retain their text too. Visual `Space fg` searches exactly the selected text, including Unicode; single-line selections use literal matching and multiline selections use escaped newline patterns. Normal `Space fg` reopens the last project query.
 
 Click the preview text or press **Ctrl+E** on a selected Find Files or Grep result to edit the real file in the preview area. Clicking places the cursor on the clicked line. Use normal editor commands (`i` to insert); **Ctrl+S** or `:w` saves, and **Ctrl+E** returns to the search. Closing the picker preserves unsaved edits in the file buffer. Small windows without a preview use a floating editor instead.
+
+In Normal mode, **Esc** also returns from editing to search. Click the main editor to dismiss the search. When reopening a workspace, the editor reclaims the space of a closed terminal panel.
 
 Find Files and Grep display the selected search directories above the picker. Applying folder changes refreshes the list. When space is limited, an overflow count identifies additional folders; press Ctrl+D to view and edit the complete list.
 

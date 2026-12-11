@@ -35,6 +35,10 @@ if phase == 'write' then
   W.search('grep').query = 'hello.*world'
   W.preference('explorer_width', 32, 46); W.preference('terminal_height', 15, 12)
   W.preference('explorer_hidden', {}, { 'dist', '*.log' })
+  vim.cmd('botright 12new')
+  vim.bo.buftype = 'nofile'
+  vim.b.movim_terminal_panel = true
+  vim.cmd('wincmd p')
   check(W.save(), 'save unsaved buffers and layout')
   check(vim.fn.readfile(A .. '/one.txt')[1] == 'disk', 'workspace save never overwrites source files')
   local before = vim.uv.fs_stat(statefile(A)).mtime
@@ -48,7 +52,9 @@ if phase == 'write' then
     return value:find('debounced', 1, true) ~= nil
   end), 'debounced checkpoint saves edits before exit')
 elseif phase == 'read' then
+  local command_height = vim.o.cmdheight
   assert(W.open(A, { startup = true }))
+  check(vim.o.cmdheight == command_height, 'closed terminal space belongs to the restored editor')
   local one = named(A .. '/one.txt')
   check(one > 0 and text(one) == 'unsaved فارسی\nsecond' and vim.bo[one].modified, 'fresh process restores unsaved named buffer')
   check(named(A .. '/cold.txt') > 0 and not vim.api.nvim_buf_is_loaded(named(A .. '/cold.txt')), 'hidden clean files stay unloaded during workspace restore')

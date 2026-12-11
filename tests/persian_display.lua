@@ -13,6 +13,8 @@ same(runs[2].text, "ﺎﻄﺧ")
 same(display.runs("return 'می‌روم';")[1].text, "ﻡﻭﺭﯽﻣ")
 same(display.runs("return 'فارسی ۱۲۳';")[1].text, "۱۲۳ ﯽﺳﺭﺎﻓ")
 same(display.runs("مبلغ ۱۲٫۵۰")[1].text, "۱۲٫۵۰ ﻎﻠﺒﻣ")
+same(display.runs("نسخه 2.0.5")[1].text, "2.0.5 ﻪﺨﺴﻧ")
+same(display.runs("سلام movim دنیا")[1].text, "ﺎﯿﻧﺩ movim ﻡﻼﺳ")
 same(display.runs("دَر")[1].text, "ﺭﺩَ")
 same(display.runs("const x = 1;"), {})
 print("PASS: Persian visual forms, code boundaries and unsupported sequences")
@@ -48,4 +50,17 @@ vim.cmd('redraw!')
 assert(row_text(1):find('ﺘﮐ', 1, true),row_text(1))
 assert(row_text(2):find('ﺐﺒ', 1, true),row_text(2))
 print('PASS: live editing and multi-row Persian rendering')
+for _, kind in ipairs({ 'prompt', 'terminal' }) do
+  vim.cmd('enew!')
+  if kind == 'terminal' then
+    local channel = vim.api.nvim_open_term(0, {})
+    vim.api.nvim_chan_send(channel, 'سلام دنیا')
+    assert(vim.wait(1000, function() return vim.api.nvim_get_current_line():find('سلام دنیا', 1, true) end))
+  else
+    vim.bo.buftype = 'prompt'
+    vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'سلام دنیا' })
+  end
+  vim.cmd('redraw!')
+  assert(row_text(1):find('ﺎﯿﻧﺩ ﻡﻼﺳ', 1, true), kind .. ': ' .. row_text(1))
+end
 vim.cmd("qa!")
