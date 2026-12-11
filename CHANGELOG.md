@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.6
+
+- Replace the homepage download cards with copyable installation commands for Windows, macOS and Linux. Refresh the bilingual site with a dark glass design.
+- Add a Persian renderer option for terminals that handle ordering but need Neovim to shape letters.
+
 ## 2.0.5
 
 - Correct Persian display in search prompts and terminal panels; preserve embedded Latin words and dotted numbers in common Persian phrases.

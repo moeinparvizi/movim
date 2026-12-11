@@ -60,7 +60,7 @@ for (const link of home.querySelectorAll('[data-docs-link]')) assert.equal(link.
 for (const link of home.querySelectorAll('[data-install-link]')) assert.equal(link.getAttribute('href'), 'docs/19-platform-install.html');
 assert.equal(parsed.get('docs-en/README.html').querySelector('a[lang="fa"]').getAttribute('href'), '../docs/README.html');
 assert.ok(parsed.get('docs-en/README.html').getElementById('installation'));
-for (const platform of ['windows', 'macos', 'linux']) assert.ok(home.querySelector(`[data-asset="${platform}"]`));
+for (const platform of ['windows', 'macos', 'linux']) assert.ok(home.querySelector(`[data-platform="${platform}"] code`).textContent.includes("/releases/latest/download/"));
 for (const font of ['Vazirmatn.woff2', 'JetBrainsMono.woff2']) assert.equal(fs.readFileSync(path.join(out, 'fonts', font)).subarray(0, 4).toString(), 'wOF2');
 assert.deepEqual(JSON.parse(load('version.json')), { version: release.version, commit: release.commit });
 assert.equal(normalize('كی‌برد ي'), normalize('کیبرد ی'));
@@ -114,7 +114,7 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
   for (const link of fresh.document.querySelectorAll('[data-guide-en]')) assert.equal(link.getAttribute('href'), link.dataset.guideEn);
   fresh.click('button.language-toggle');
   assert.equal(fresh.document.querySelector('[data-docs-link]').getAttribute('href'), 'docs/README.html');
-  assert.match(fresh.document.querySelector('h1').textContent, /در ترمینال خودت/);
+  assert.match(fresh.document.querySelector('h1').textContent, /movim/);
   fresh.click('#tab-terminal');
   assert.equal(fresh.document.getElementById('panel-terminal').hidden, false);
   assert.equal(fresh.document.getElementById('panel-code').hidden, true);
@@ -122,7 +122,7 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
   assert.equal(fresh.document.getElementById('tab-git').getAttribute('aria-selected'), 'true');
   fresh.click('[data-copy]');
   await fresh.settle();
-  assert.deepEqual(fresh.clipboard, ['movim ./your-next-idea']);
+  assert.deepEqual(fresh.clipboard, ['movim .']);
   fresh.key(fresh.document.body, 'k', { ctrlKey: true });
   await fresh.settle();
   assert.equal(fresh.dialog.open, true);
@@ -148,10 +148,9 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
   blocked.click('button.language-toggle');
   assert.equal(blocked.document.documentElement.lang, 'en');
   const offline = await runtime({ offline: true });
-  assert.match(offline.document.querySelector('[data-asset]').getAttribute('href'), /releases\/latest\/download/);
-  assert.match(offline.document.getElementById('release-status').textContent, /فعال/);
-  const missing = await runtime({ assets: false });
-  assert.equal(missing.document.querySelector('[data-asset]').getAttribute('href'), 'https://github.com/moeinparvizi/movim/releases');
+  offline.click('[data-platform="linux"] .copy-code');
+  await offline.settle();
+  assert.equal(offline.clipboard[0], offline.document.querySelector('[data-platform="linux"] code').textContent);
   const docs = await runtime({ file: 'docs/01-installation.html', saved: 'en' });
   assert.equal(docs.document.documentElement.lang, 'fa', 'a Persian URL must remain Persian regardless of the homepage preference');
   docs.click('a.language-toggle');

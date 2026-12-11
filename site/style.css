@@ -98,3 +98,34 @@ html[lang=en] .home-page .hero h1 {font-family:var(--sans);letter-spacing:-.055e
 .persian-demo code{display:block;padding:20px 16px;overflow-wrap:anywhere;text-align:start;color:#e3eae3;font:15px/2 var(--mono)}
 .persian-demo code span{color:#a2d6db}.persian-demo bdi{color:#bbec9d;font-family:inherit}
 @media(max-width:700px){.persian-demo{grid-template-columns:minmax(0,1fr)}}
+:root{--bg:#090c15;--panel:#121724;--panel-high:#202638;--border:#374257;--text:#f4f6ff;--muted:#bcc6d8;--dim:#a2aec5;--green:#b7d8ff;--cyan:#ade9eb}
+body.home-page,body.docs-page{background:#090c15;color:var(--text)}
+.home-page{position:relative;isolation:isolate}
+.home-page:before{content:"";position:absolute;inset:0 0 auto;height:920px;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#090c15,transparent 35%),url("media/tide.svg") center 5%/cover no-repeat,radial-gradient(ellipse at 65% 22%,#283454,#0b0e19 70%)}
+.topbar,.docs-top{background:rgba(16,21,34,.88);backdrop-filter:blur(24px) saturate(135%);border-bottom:1px solid #ffffff22}
+.home-page .wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.home-page .hero{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(70px,10vw,148px);min-height:0}
+.hero-copy{padding:28px;border:1px solid #ffffff28;background:#101522dd;border-radius:30px;backdrop-filter:blur(18px)}
+.home-page .hero h1{font:650 clamp(4rem,8vw,7.8rem)/1 system-ui,sans-serif;letter-spacing:-.085em;text-align:start;color:#fff;margin:18px 0}
+.home-page .hero h1 span{color:#a4dadf}
+.edition{font:12px/1.5 var(--mono);letter-spacing:.12em;color:#bfd8ef;display:inline-block}
+.home-page .hero-lead,.install-layout p,.after-install p{font-size:1rem;line-height:1.9;color:#d3dbea}
+.capture-gallery,.install-shell,.after-install,.docs-page article{border:1px solid #ffffff30;border-radius:24px;background:linear-gradient(145deg,#232e40ee,#101624f5);box-shadow:inset 0 1px 0 #ffffff26,0 20px 65px #0005;min-width:0}
+.home-page .capture-gallery{transform:none;padding:14px;overflow:hidden}
+.capture-panel img{border-radius:12px}
+.button,.home-page .button{border-radius:999px;background:#e2edff;color:#101725;border:1px solid #ffffff44;min-height:44px}
+.home-page .button-ghost{background:#ffffff10;color:#eef4ff}
+.install-layout,.after-install{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(18px,5vw,80px);align-items:start}
+.install-layout{padding-block:56px;scroll-margin-top:72px}
+.install-layout h2,.after-install h2{font-size:clamp(1.6rem,4vw,2.6rem);margin:.5rem 0}
+.install-shell{padding:6px 20px}.install-platform+.install-platform{border-top:1px solid #ffffff25}
+.install-platform summary{display:flex;align-items:center;gap:14px;cursor:pointer;padding:18px 0;min-height:56px}
+.install-platform summary small{margin-inline-start:auto;color:var(--muted);font:12px var(--mono)}
+.install-platform summary:after{content:"+";width:1em;text-align:center}.install-platform[open] summary:after{content:"−"}
+.install-platform summary img{filter:brightness(0) invert(1)}
+.install-platform p{margin:0 0 12px}.install-platform .code-block{display:flex;flex-direction:column;align-items:stretch;background:#090e19;border:1px solid #ffffff21;border-radius:14px;padding:12px;margin-bottom:18px}
+.install-platform .copy-code{position:static;align-self:flex-end;min-height:44px;min-width:48px}.install-platform pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:10px 0;color:#ccf1ec;font:13px/1.8 var(--mono);text-align:left}
+.after-install{padding:26px;align-items:center;margin-bottom:64px}.home-page .launch-command{width:100%;justify-content:space-between;background:#0b111c;border-radius:14px}.home-page .site-footer{padding-block:28px}
+:focus-visible{outline:2px solid #b7e9ff;outline-offset:3px}
+@media(max-width:760px){.home-page .wrap{width:calc(100% - 28px)}.home-page .hero,.install-layout,.after-install{grid-template-columns:1fr;gap:20px}.home-page .hero{padding-block:40px}.hero-copy{padding:20px}.after-install{padding:18px}.install-layout{padding-block:32px}.home-page:before{background-size:auto,auto 760px,auto}.home-page .header-inner{gap:7px}}
+@media(prefers-reduced-transparency:reduce){.topbar,.hero-copy,.install-shell{background:#141b29;backdrop-filter:none}}

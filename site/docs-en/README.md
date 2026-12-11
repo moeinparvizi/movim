@@ -153,6 +153,8 @@ Use `:PersianRenderer terminal` only with a terminal that provides bidi shaping 
 
 Editor rendering also covers search prompts and terminal panels. Common Persian phrases can contain Latin words and dotted version numbers without reversing those tokens. The terminal font must include Persian glyphs.
 
+If letters appear in the right order but do not join, try `:PersianRenderer shape`. Neovim shapes the letters without movim reversing the text. The choice is saved for that terminal.
+
 For Windows Terminal 1.18, the legacy DirectWrite renderer can be selected with `"experimental.useAtlasEngine": false` in the profile. Open a new profile instance after changing the engine. Do not assume this legacy engine option is available in newer versions. A suitable font alone cannot fix text that is reordered twice. The legacy-terminal combination requires visual verification on the target terminal.
 
 

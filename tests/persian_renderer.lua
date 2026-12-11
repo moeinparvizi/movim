@@ -11,6 +11,8 @@ vim.cmd("PersianRenderer editor")
 assert(not vim.o.termbidi)
 assert(vim.fn.readfile(vim.fn.glob(path .. "-*", false, true)[1])[1] == "editor")
 local before = vim.o.termbidi
+vim.cmd("PersianRenderer shape")
+assert(not vim.o.termbidi and vim.fn.readfile(vim.fn.glob(path .. "-*", false, true)[1])[1] == "shape")
 assert(not pcall(display.set_renderer, "invalid", true))
 assert(vim.o.termbidi == before)
 print("PASS: renderer selection, persistence and invalid value rejection")

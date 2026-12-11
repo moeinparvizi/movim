@@ -7,24 +7,6 @@
   }
   const fa = () => language === 'fa';
   const toggle = document.querySelector('button.language-toggle');
-  let releaseData = null;
-  let releaseFailed = false;
-  const releaseStatus = document.getElementById('release-status');
-  const releasePage = 'https://github.com/moeinparvizi/movim/releases';
-
-  function renderRelease() {
-    if (!releaseStatus) return;
-    if (releaseFailed) { releaseStatus.textContent = fa() ? 'بررسی نسخه ممکن نشد؛ لینک‌های دریافت آخرین نسخه فعال‌اند.' : 'Release check unavailable; latest download links remain active.'; return; }
-    if (!releaseData) { releaseStatus.textContent = fa() ? 'در حال بررسی آخرین نسخه…' : 'Checking the latest release…'; return; }
-    const names = { windows: /^movim-setup\.exe$/i, macos: /^movim-macos\.zip$/i, linux: /^movim-linux\.tar\.gz$/i };
-    document.querySelectorAll('[data-asset]').forEach(link => {
-      const asset = (releaseData.assets || []).find(item => names[link.dataset.asset].test(item.name) && /^https:\/\/github\.com\//.test(item.browser_download_url || ''));
-      link.href = asset ? asset.browser_download_url : releasePage;
-      link.textContent = asset ? (fa() ? 'دریافت فایل ↓' : 'Download ↓') : (fa() ? 'بسته هنوز منتشر نشده ↗' : 'Asset not available yet ↗');
-    });
-    releaseStatus.textContent = (fa() ? 'آخرین نسخهٔ منتشرشده: ' : 'Latest release: ') + (releaseData.tag_name || '');
-  }
-
   function renderLanguage() {
     if (!home) return;
     document.documentElement.lang = language;
@@ -32,16 +14,15 @@
     translations.forEach(item => { item.node.innerHTML = fa() ? item.fa : item.en; });
     toggle.textContent = fa() ? 'EN' : 'فارسی';
     toggle.setAttribute('aria-label', fa() ? 'Switch to English' : 'تغییر زبان به فارسی');
-    document.title = fa() ? 'موویم — پروژه‌ات، در یک ترمینال' : 'Movim — Your project, in one terminal';
+    document.title = fa() ? 'موویم | ویرایشگر و راهنمای نصب' : 'movim | Editor and installation';
     document.querySelector('[data-nav-label]')?.setAttribute('aria-label', fa() ? 'ناوبری اصلی' : 'Main navigation');
     document.querySelector('[data-editor-label]')?.setAttribute('aria-label', fa() ? 'پیش‌نمایش تعاملی محیط movim' : 'Interactive preview of movim');
     document.querySelectorAll('[data-docs-link]').forEach(link => { link.href = fa() ? 'docs/README.html' : 'docs-en/README.html'; });
     document.querySelectorAll('[data-install-link]').forEach(link => { link.href = fa() ? 'docs/19-platform-install.html' : 'docs-en/README.html#installation'; });
     document.querySelectorAll('[data-guide-fa]').forEach(link => { link.href = fa() ? link.dataset.guideFa : link.dataset.guideEn; });
-    document.querySelectorAll('[data-asset]').forEach(link => { link.textContent = fa() ? 'دریافت فایل ↓' : 'Download ↓'; });
     document.querySelectorAll('[data-open-search]').forEach(button => button.setAttribute('aria-label', fa() ? 'جست‌وجوی مستندات' : 'Search documentation'));
     document.querySelector('[data-copy-label]')?.setAttribute('aria-label', fa() ? 'کپی دستور' : 'Copy command');
-    renderRelease();
+
   }
   toggle?.addEventListener('click', () => {
     language = fa() ? 'en' : 'fa';
@@ -51,15 +32,6 @@
   renderLanguage();
   document.querySelectorAll('a.language-toggle').forEach(link => link.addEventListener('click', () => { try { localStorage.setItem('movim-language', link.lang); } catch (_) {} }));
   document.querySelectorAll('.docs-page a[href="../index.html"], .docs-page a[href="../index.html#download"]').forEach(link => link.addEventListener('click', () => { try { localStorage.setItem('movim-language', language); } catch (_) {} }));
-
-  if (releaseStatus) {
-    const options = { headers: { Accept: 'application/vnd.github+json' } };
-    if (typeof AbortSignal?.timeout === 'function') options.signal = AbortSignal.timeout(8000);
-    fetch('https://api.github.com/repos/moeinparvizi/movim/releases/latest', options)
-      .then(response => { if (!response.ok) throw new Error('Release unavailable'); return response.json(); })
-      .then(release => { releaseData = release; renderRelease(); })
-      .catch(() => { releaseFailed = true; renderRelease(); });
-  }
 
   const tabs = [...document.querySelectorAll('[data-preview]')];
   function selectPreview(tab) {

@@ -4,6 +4,7 @@ local forms = require("utils.persian_forms")
 local M = {}
 local namespace = vim.api.nvim_create_namespace("movim-persian-display")
 local enabled = true
+local native_shape = false
 local renderer_path = vim.fn.stdpath("state") .. "/movim/persian-renderer"
 local host = table.concat({ vim.env.MOVIM_TERMINAL or "", vim.env.TERM_PROGRAM or "", vim.env.TERM or "", vim.env.WT_SESSION and "wt" or "" }, ":")
 renderer_path = renderer_path .. "-" .. vim.fn.sha256(host):sub(1, 16)
@@ -11,11 +12,12 @@ renderer_path = renderer_path .. "-" .. vim.fn.sha256(host):sub(1, 16)
 -- A terminal that performs bidi must receive logical, unshaped Unicode. Sending
 -- presentation forms in visual order to it applies the correction twice.
 function M.set_renderer(renderer, persist)
-  assert(renderer == "editor" or renderer == "terminal", "Expected editor or terminal")
+  assert(renderer == "editor" or renderer == "terminal" or renderer == "shape", "Expected editor, shape or terminal")
   if persist then
     vim.fn.mkdir(vim.fn.fnamemodify(renderer_path, ":h"), "p")
     assert(vim.fn.writefile({ renderer }, renderer_path) == 0, "Could not save Persian renderer")
   end
+  native_shape = renderer == "shape"
   vim.o.termbidi = renderer == "terminal"
   vim.cmd("redraw!")
 end
@@ -176,7 +178,7 @@ function M.setup()
   M.set_renderer(vim.env.MOVIM_TERMINAL == '1' and "terminal" or "editor", false)
   if vim.fn.filereadable(renderer_path) == 1 then
     local ok, lines = pcall(vim.fn.readfile, renderer_path)
-    if ok and (lines[1] == "editor" or lines[1] == "terminal") then
+    if ok and (lines[1] == "editor" or lines[1] == "terminal" or lines[1] == "shape") then
       M.set_renderer(lines[1], false)
     end
   end
@@ -185,13 +187,13 @@ function M.setup()
     vim.notify("Persian rendering: " .. args.args .. " (saved)")
   end, {
     nargs = 1,
-    complete = function() return { "editor", "terminal" } end,
+    complete = function() return { "editor", "shape", "terminal" } end,
     desc = "Choose and remember who shapes and orders Persian text",
   })
   vim.api.nvim_set_decoration_provider(namespace, {
     on_win = function(_, win, buf)
       local mode = vim.api.nvim_get_mode().mode
-      if not enabled or mode:match("^[vV\22sS\19]") or vim.o.termbidi or not vim.o.arabicshape or not vim.api.nvim_buf_is_loaded(buf) then return false end
+      if not enabled or native_shape or mode:match("^[vV\22sS\19]") or vim.o.termbidi or not vim.o.arabicshape or not vim.api.nvim_buf_is_loaded(buf) then return false end
       if not vim.tbl_contains({ "", "nofile", "prompt", "terminal" }, vim.bo[buf].buftype) or vim.wo[win].rightleft or vim.wo[win].diff then return false end
       return true
     end,
@@ -218,7 +220,7 @@ function M.setup()
   vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI", "WinEnter" }, {
     group = group,
     callback = function()
-      if not enabled or vim.o.termbidi or not vim.o.arabicshape or vim.wo.rightleft or vim.wo.diff then return end
+      if not enabled or native_shape or vim.o.termbidi or not vim.o.arabicshape or vim.wo.rightleft or vim.wo.diff then return end
       local win = vim.api.nvim_get_current_win()
       local cursor = vim.api.nvim_win_get_cursor(win)
       local line = vim.api.nvim_get_current_line()
@@ -238,7 +240,7 @@ function M.setup()
     -- Only Visual/Select transitions change the decoration provider's output.
     local old, new = args.match:match('^(.-):(.*)$')
     local function selection(mode) return mode and mode:match('^[vV\22sS\19]') end
-    if enabled and not vim.o.termbidi and (selection(old) or selection(new)) then vim.cmd('redraw!') end
+    if enabled and not native_shape and not vim.o.termbidi and (selection(old) or selection(new)) then vim.cmd('redraw!') end
   end })
   vim.api.nvim_create_user_command("PersianDisplayToggle", function()
     enabled = not enabled
