@@ -124,8 +124,14 @@ function M.scroll(key)
   local amount = tonumber(vim.o.mousescroll:match((vertical and 'ver:' or 'hor:') .. '(%d+)')) or (vertical and 3 or 6)
   if amount == 0 then M.close(); return end
   in_window(current.win, function()
+    vim.wo[current.win].virtualedit = 'all'
     if vertical then
+      local left = vim.fn.winsaveview().leftcol
       vim.cmd('normal! ' .. amount .. (direction == 1 and '\005' or '\025'))
+      if left > 0 then
+        vim.cmd('normal! ' .. (left + 1) .. '|')
+        vim.fn.winrestview({ leftcol = left })
+      end
     else
       vim.wo[current.win].wrap = false
       vim.cmd('normal! ' .. amount .. (direction == 1 and 'zl' or 'zh'))

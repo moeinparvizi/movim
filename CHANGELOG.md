@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.0
+
+- Keep horizontal scroll position when moving vertically across short lines.
+- Open the site in English by default, with a Persian language switch.
+- Refine dark glass controls, documentation scrolling, search alignment and command spacing.
+
 ## 2.0.9
 
 - Scroll horizontally with Shift and the wheel. Each editor split keeps its own scroll position and shows progress on both axes while scrolling.

@@ -24,25 +24,25 @@
 
 @media screen {
 :root {
-  --bg:#07140f; --panel:#132b21; --panel-high:#214336; --border:#b8f1d433;
-  --text:#f2fff7; --muted:#c2d7cb; --dim:#acc5b6; --green:#b0f69d; --cyan:#98eabc;
-  --glass:linear-gradient(130deg,#edfff315,transparent 45%,#c4ffdb08),#09221759;
-  --rim:inset 0 1px 0 #ffffff29,inset 0 -1px 1px #b5ffd811,0 18px 52px #00190f36;
+  --bg:#090a0c; --panel:#1b1d21; --panel-high:#292c30; --border:#ffffff24;
+  --text:#f5f6f7; --muted:#c4c7ce; --dim:#a5aab2; --green:#b1ebbf; --cyan:#bfdfd0;
+  --glass:linear-gradient(135deg,#ffffff0f,transparent 43%,#ffffff04),#191b2045;
+  --rim:inset 0 1px 1px #ffffff35,inset 0 -1px 1px #ffffff0c,0 16px 44px #0003;
 }
 body.home-page,body.docs-page{
   color:var(--text);background:
-    radial-gradient(ellipse at 95% 14%,#65945377,transparent 44%),
-    radial-gradient(ellipse at 8% 48%,#32826099,transparent 48%),
-    radial-gradient(ellipse at 67% 95%,#447e5366,transparent 45%),
-    linear-gradient(145deg,#04120d,#0d2d21 55%,#071712) fixed;
+    radial-gradient(ellipse at 78% 15%,#65df9620,transparent 42%),
+    radial-gradient(ellipse at 7% 46%,#bcc8e210,transparent 46%),
+    radial-gradient(ellipse at 57% 105%,#ffffff08,transparent 50%),
+    linear-gradient(145deg,#090a0c,#101114 55%,#07080a) fixed;
   background-attachment:fixed;
 }
 .home-page .hero:before{display:none}
 body :is(.topbar,.hero-copy,.capture-gallery,.install-shell,.after-install,.docs-sidebar,.docs-toc,.markdown,.search-dialog){
-  background:var(--glass);border:1px solid #deffed38;border-radius:28px;
+  background:var(--glass);border:1px solid #ffffff29;border-radius:28px;
   backdrop-filter:blur(28px) saturate(145%);-webkit-backdrop-filter:blur(28px) saturate(145%);box-shadow:var(--rim);
 }
-body .topbar{top:12px;width:min(1210px,calc(100% - 32px));margin:16px auto 0;border-radius:48px;background-color:#0a221b88}
+body .topbar{top:12px;width:min(1210px,calc(100% - 32px));margin:16px auto 0;border-radius:48px;background-color:#17191d77}
 .topbar .header-inner{width:100%;height:62px;padding-inline:clamp(14px,2vw,28px);gap:clamp(10px,2vw,32px)}
 .topbar .logo{width:70px;height:44px;flex-shrink:0}.topbar .logo-image{width:122px;height:auto}
 .topbar :is(.search-trigger,.language-toggle,.download-nav),.docs-sidebar .search-trigger,.copy-code,.launch-command button{
@@ -60,16 +60,42 @@ body .topbar{top:12px;width:min(1210px,calc(100% - 32px));margin:16px auto 0;bor
 .home-page .capture-gallery{min-width:0;padding:clamp(14px,1.7vw,24px);overflow:hidden}
 .capture-heading,.capture-panel figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 6px 14px;color:var(--text)}
 .capture-heading .mono,.capture-panel small{font-size:12px;color:var(--muted)}
-.capture-tabs{display:flex;gap:4px;padding:4px;border-radius:25px;background:#05140e55;width:fit-content;margin-bottom:16px}
+.capture-tabs{display:flex;gap:4px;padding:4px;border-radius:25px;background:#0003;width:fit-content;margin-bottom:16px}
 .capture-tabs button{background:transparent;border:0;color:var(--muted);padding:7px 15px;border-radius:22px;min-height:40px}
 .capture-tabs button[aria-selected=true]{background:#c8ffda27;box-shadow:inset 0 1px 1px #ffffff35;color:#daffcb}
 .capture-panel{margin:0}.capture-panel img{display:block;width:100%;height:auto;border-radius:14px;opacity:.92}
 .capture-panel a{display:block;cursor:zoom-in}.capture-panel figcaption{padding:16px 6px 2px;font-size:13px}
-.home-page .button,.topbar .download-nav{border-radius:999px;background:linear-gradient(#cfffb2,#9be589);color:#0e2817;border:1px solid #deffd0;min-height:42px;box-shadow:0 4px 18px #7ded8a17}
+.home-page .button,.topbar .download-nav{border-radius:999px;background:linear-gradient(#e1f5e7,#b6d8c0);color:#0e2817;border:1px solid #ffffff70;min-height:42px;box-shadow:0 4px 18px #7ded8a17}
 .home-page .button:hover,.topbar .download-nav:hover{color:#08180d;background:#d6ffcb}
 .home-page .button-ghost{background:#ffffff10;color:#eefaf0;border-color:var(--border)}
-.docs-page :is(.docs-toc,.docs-sidebar){padding:18px 14px;top:100px;max-height:calc(100vh - 120px);scrollbar-color:#96dbac77 transparent;scrollbar-width:thin}
-.docs-page .markdown :is(blockquote,.code-block,pre),.install-platform .code-block,.home-page .launch-command{background:#03140d66;border-radius:16px;color:var(--text)}
+.docs-page :is(.docs-toc,.docs-sidebar){padding:18px 14px;top:100px;max-height:calc(100dvh - 120px);scrollbar-color:#ffffff45 transparent;scrollbar-width:thin}
+.docs-page .docs-sidebar{display:flex;flex-direction:column;overflow:hidden}
+.docs-sidebar .desktop-nav{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff45 transparent;padding-inline-end:6px}
+.docs-sidebar nav a,.docs-toc a,.topnav a,.topbar .logo,.docs-actions a{border-radius:999px}
+.docs-page .docs-sidebar nav a{border:0;border-radius:14px;padding:9px 12px}
+.docs-page .docs-sidebar nav a:is(:hover,[aria-current=page]),.docs-page .docs-toc a:hover{background:#ffffff10}
+.topbar .topnav a{padding:8px 12px}
+.topbar .topnav{gap:2px}
+.topbar :is(.search-trigger,.language-toggle,.download-nav,.button-small),.docs-sidebar .search-trigger{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;height:42px;line-height:1;white-space:nowrap;flex-shrink:0;margin-block:0
+}
+.docs-sidebar .search-trigger{width:100%;margin-bottom:14px;justify-content:space-between;padding-inline:12px;white-space:normal}
+.topbar .search-trigger>span[aria-hidden=true]{width:14px;height:14px;position:relative;display:block;flex:none}
+.topbar .search-trigger>span[aria-hidden=true]::before{content:"";position:absolute;inset:0 2px 2px 0;border:1.7px solid;border-radius:50%}
+.topbar .search-trigger>span[aria-hidden=true]::after{content:"";position:absolute;width:6px;height:2px;right:-1px;bottom:1px;transform:rotate(45deg);background:currentColor;border-radius:2px}
+.topbar .search-trigger kbd{line-height:1;padding:5px 7px;margin:0}
+:is(.topbar button,.topbar a:not(.logo),.button,.capture-tabs button,.copy-code,.launch-command button,.sidebar-search){
+ background-image:radial-gradient(ellipse at 30% 0%,#fff2,transparent 64%);box-shadow:inset 0 1px 1px #fff3,inset 0 -1px 2px #fff1,0 3px 9px #0002;
+ transition:transform .38s cubic-bezier(.2,1.8,.4,1),box-shadow .25s,background-color .25s
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ body :is(.topbar button,.topbar a:not(.logo),.button,.capture-tabs button,.copy-code,.launch-command button,.sidebar-search):hover{
+ transform:translateY(-2px) scale(1.045);box-shadow:inset 0 1px 2px #ffffff85,inset 0 -4px 12px #ffffff1c,0 7px 20px #0004;
+ background-image:radial-gradient(ellipse at 70% 0%,#ffffff40,transparent 70%)
+ }
+ body :is(.topbar button,.topbar a,.button,.capture-tabs button,.copy-code,.launch-command button,.sidebar-search):active{transform:scale(.94)}
+}
+.docs-page .markdown :is(blockquote,.code-block,pre),.install-platform .code-block,.home-page .launch-command{background:#0003;border-radius:16px;color:var(--text)}
 .docs-page .markdown blockquote{padding:16px 22px}
 .docs-page .markdown :is(h1,h2,h3){color:var(--text);scroll-margin-top:110px}
 .docs-page .markdown h1{margin-top:0}
@@ -77,7 +103,7 @@ body .topbar{top:12px;width:min(1210px,calc(100% - 32px));margin:16px auto 0;bor
 .docs-page .markdown :is(td,th){padding:12px 16px}
 .docs-page .docs-layout{gap:clamp(18px,2vw,36px)}
 .docs-page .desktop-nav a[aria-current=page]{background:#c1ffcf19;border-radius:12px}
-.search-dialog{background-color:#092116de}
+.search-dialog{background-color:#14161ae8}
 .install-layout,.after-install{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(18px,5vw,80px);align-items:start}
 .install-layout{padding-block:56px;scroll-margin-top:72px}
 .install-layout h2,.after-install h2{font-size:clamp(1.6rem,4vw,2.6rem);margin:.5rem 0}
@@ -86,9 +112,9 @@ body .topbar{top:12px;width:min(1210px,calc(100% - 32px));margin:16px auto 0;bor
 .install-platform summary small{margin-inline-start:auto;color:var(--muted);font:12px var(--mono)}
 .install-platform summary:after{content:"+";width:1em;text-align:center}.install-platform[open] summary:after{content:"−"}
 .install-platform summary img{filter:brightness(0) invert(1)}
-.install-platform p{margin:0 0 12px}.install-platform .code-block{display:flex;flex-direction:column;align-items:stretch;background:#03140d66;border:1px solid #ffffff21;border-radius:14px;padding:12px;margin-bottom:18px}
-.install-platform .copy-code{position:static;align-self:flex-end;min-height:44px;min-width:48px}.install-platform pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:10px 0;color:#d4f7dd;font:13px/1.8 var(--mono);text-align:left}
-.after-install{padding:26px;align-items:center;margin-bottom:64px}.home-page .launch-command{width:100%;justify-content:space-between;background:#03140d66;border-radius:14px}.home-page .site-footer{padding-block:28px}
+.install-platform p{margin:0 0 12px}.install-platform .code-block{display:flex;flex-direction:column;align-items:stretch;background:#0003;border:1px solid #ffffff21;border-radius:14px;padding:12px;margin-bottom:18px}
+.install-platform .copy-code{position:static;align-self:flex-end;min-height:44px;min-width:48px}.install-platform pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:10px 0;color:#e3e6e9;font:13px/1.8 var(--mono);text-align:left}
+.after-install{padding:26px;align-items:center;margin-bottom:64px}.home-page .launch-command{width:100%;padding:12px 14px 12px 22px;margin:0;justify-content:space-between;background:#0003;border-radius:14px}.home-page .site-footer{padding-block:28px}
 :focus-visible{outline:2px solid #b7ffcd;outline-offset:3px}
 .home-page .after-install{padding:clamp(22px,3vw,44px)}
 .install-shell{padding-block:10px}.install-platform .code-block{padding:16px 20px}
@@ -98,7 +124,7 @@ body .topbar{top:12px;width:min(1210px,calc(100% - 32px));margin:16px auto 0;bor
  .home-page .hero{padding-block:40px}.install-layout{padding-block:32px}
  .topbar .topnav,.topbar .search-trigger kbd{display:none}
  .topbar :is(.header-actions,.docs-actions){margin-inline-start:auto}
- .docs-page .docs-sidebar{max-height:none;top:auto}
+ .docs-page .docs-sidebar{max-height:none;top:auto;overflow:visible}
 }
 @media(max-width:600px){
  .home-page .wrap:not(.header-inner),body .topbar{width:calc(100% - 24px)}
@@ -111,5 +137,5 @@ body .topbar{top:12px;width:min(1210px,calc(100% - 32px));margin:16px auto 0;bor
  .docs-page .markdown,.install-shell,.hero-copy,.home-page .after-install{padding:18px}
  .install-platform .code-block{padding:12px}
 }
-@media(prefers-reduced-transparency:reduce){body :is(.topbar,.hero-copy,.capture-gallery,.install-shell,.after-install,.docs-sidebar,.docs-toc,.markdown,.search-dialog){background:#13291d;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){body :is(.topbar,.hero-copy,.capture-gallery,.install-shell,.after-install,.docs-sidebar,.docs-toc,.markdown,.search-dialog){background:#17191d;backdrop-filter:none}}
 }

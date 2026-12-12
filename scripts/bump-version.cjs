@@ -3,7 +3,7 @@ const file = 'lua/config/version.lua';
 const source = fs.readFileSync(file,'utf8');
 const match = source.match(/return ['"](\d+)\.(\d+)\.(\d+)['"]/);
 if (!match) throw Error('Invalid version');
-const releaseMajor = 2;
+const releaseMajor = 3;
 const next = Number(match[1]) < releaseMajor
   ? releaseMajor + '.0.0'
   : match[1] + '.' + match[2] + '.' + (Number(match[3])+1);

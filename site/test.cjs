@@ -54,10 +54,10 @@ for (const page of index) {
   assert.ok(document.querySelector('.docs-mobile-nav'), `${page.html}: mobile navigation`);
 }
 const home = parsed.get('index.html');
-assert.equal(home.documentElement.lang, 'fa');
-assert.equal(home.documentElement.dir, 'rtl');
-for (const link of home.querySelectorAll('[data-docs-link]')) assert.equal(link.getAttribute('href'), 'docs/README.html');
-for (const link of home.querySelectorAll('[data-install-link]')) assert.equal(link.getAttribute('href'), 'docs/19-platform-install.html');
+assert.equal(home.documentElement.lang, 'en');
+assert.equal(home.documentElement.dir, 'ltr');
+for (const link of home.querySelectorAll('[data-docs-link]')) assert.equal(link.getAttribute('href'), 'docs-en/README.html');
+for (const link of home.querySelectorAll('[data-install-link]')) assert.equal(link.getAttribute('href'), 'docs-en/README.html#installation');
 assert.equal(parsed.get('docs-en/README.html').querySelector('a[lang="fa"]').getAttribute('href'), '../docs/README.html');
 assert.ok(parsed.get('docs-en/README.html').getElementById('installation'));
 for (const platform of ['windows', 'macos', 'linux']) assert.ok(home.querySelector(`[data-platform="${platform}"] code`).textContent.includes("/releases/latest/download/"));
@@ -104,13 +104,12 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
 
 (async () => {
   const fresh = await runtime();
-  assert.equal(fresh.document.documentElement.lang, 'fa', 'first visit must be Persian');
-  fresh.click('button.language-toggle');
+  assert.equal(fresh.document.documentElement.lang, 'en', 'first visit must be English');
+  assert.equal(fresh.storage.has('movim-language'), false);
   assert.equal(fresh.document.documentElement.lang, 'en');
   assert.equal(fresh.document.documentElement.dir, 'ltr');
   assert.equal(fresh.document.querySelector('[data-docs-link]').getAttribute('href'), 'docs-en/README.html');
   assert.equal(fresh.document.querySelector('[data-install-link]').getAttribute('href'), 'docs-en/README.html#installation');
-  assert.equal(fresh.storage.get('movim-language'), 'en');
   for (const link of fresh.document.querySelectorAll('[data-guide-en]')) assert.equal(link.getAttribute('href'), link.dataset.guideEn);
   fresh.click('button.language-toggle');
   assert.equal(fresh.document.querySelector('[data-docs-link]').getAttribute('href'), 'docs/README.html');
@@ -146,7 +145,7 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
   }
   const blocked = await runtime({ storageBlocked: true });
   blocked.click('button.language-toggle');
-  assert.equal(blocked.document.documentElement.lang, 'en');
+  assert.equal(blocked.document.documentElement.lang, 'fa');
   const offline = await runtime({ offline: true });
   offline.click('[data-platform="linux"] .copy-code');
   await offline.settle();
@@ -172,7 +171,7 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
       assert.ok(english.document.querySelector('#search-results a[href^="docs/"]'));
     }
   }
-  const failedSearch = await runtime({ searchOffline: true });
+  const failedSearch = await runtime({ searchOffline: true, saved: 'fa' });
   failedSearch.click('[data-open-search]');
   await failedSearch.settle();
   assert.match(failedSearch.document.getElementById('search-info').textContent, /دوباره امتحان/);

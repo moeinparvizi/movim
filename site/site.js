@@ -1,6 +1,6 @@
 (() => {
   const home = document.body.classList.contains('home-page');
-  const translations = [...document.querySelectorAll('[data-en]')].map(node => ({ node, fa: node.innerHTML, en: node.dataset.en }));
+  const translations = [...document.querySelectorAll('[data-fa]')].map(node => ({ node, fa: node.dataset.fa, en: node.innerHTML }));
   let language = document.documentElement.lang;
   if (home) {
     try { if (['fa', 'en'].includes(localStorage.getItem('movim-language'))) language = localStorage.getItem('movim-language'); } catch (_) {}

@@ -12,6 +12,7 @@ local ok, failure = pcall(function()
     vim.opt.rtp:prepend(...)
     vim.o.mouse = 'a'; vim.o.scrolloff = 0; vim.o.wrap = false
     local lines = {}; for i=1,250 do lines[i]=('line %03d  '):format(i)..string.rep('long text ',30) end
+    for row = 30, 55 do lines[row] = 'short' end
     vim.api.nvim_buf_set_lines(0,0,-1,false,lines)
     vim.api.nvim_win_set_cursor(0,{8,5})
     vim.g.original_win=vim.api.nvim_get_current_win()
@@ -40,6 +41,17 @@ local ok, failure = pcall(function()
   vim.wait(50)
   before=execute([[return vim.api.nvim_win_get_cursor(0)]])
   wheel('right',12)
+  local function offset()
+    return execute([[for _, win in ipairs(vim.api.nvim_list_wins()) do
+      if win ~= vim.g.original_win and vim.api.nvim_win_get_buf(win) == vim.api.nvim_get_current_buf() then
+        return vim.api.nvim_win_call(win, vim.fn.winsaveview).leftcol
+      end
+    end]])
+  end
+  local shifted = offset()
+  assert(shifted and shifted > 0, 'horizontal scroll did not persist')
+  wheel('down', 12)
+  assert(offset() == shifted, 'vertical scroll returned to the start of the line')
   assert(vim.deep_equal(before,execute([[return vim.api.nvim_win_get_cursor(vim.g.original_win)]])), 'horizontal wheel changed cursor')
   request('nvim_input','<Esc>'); vim.wait(50)
   wheel('down',15)
