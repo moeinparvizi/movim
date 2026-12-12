@@ -83,6 +83,8 @@ Selecting a word or single-line text softly highlights its exact occurrences in 
 
 Vertical and horizontal mouse scrolling preserve the editing cursor and selection even when the cursor goes offscreen. Typing or keyboard navigation returns to that editing position; clicking visible text selects a new position. Ctrl+Click also adds a cursor in scrolled text. Scrolling another split keeps keyboard focus in the original split.
 
+Hold Shift and scroll down to pan right, or up to pan left, in terminals that forward modified wheel events. Each split keeps a separate scroll view. While scrolling, the right and bottom edges indicate vertical and horizontal progress when content overflows.
+
 Completion, diagnostics, hover, definition and rename use language servers. Install the relevant language server and project dependencies for your language. Rename depends on server support; cross-file and template changes vary by server and project. Treesitter, formatting, linting, multiple cursors and snippets are also available.
 
 Pause the mouse over a function, method or other symbol to see the language server's documentation in a small popup; moving the mouse or typing dismisses it. This requires a terminal that reports mouse movement and an attached server that supports hover. `K` and `Ctrl+Q` remain available for keyboard documentation.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.7
+
+- Scroll horizontally with Shift and the wheel. Each editor split keeps its own scroll position and shows progress on both axes while scrolling.
+- Use a translucent green navigation bar, editor preview and documentation panels with more reading space.
+
 ## 2.0.6
 
 - Replace the homepage download cards with copyable installation commands for Windows, macOS and Linux. Refresh the bilingual site with a dark glass design.

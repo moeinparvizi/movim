@@ -57,6 +57,23 @@ local ok, failure = pcall(function()
   wheel('down',15,source.pos[1]+4,source.pos[2]+4)
   assert(vim.deep_equal(source.cursor,execute([[return vim.api.nvim_win_get_cursor(vim.g.other_win)]])), 'wheel in inactive split changed its cursor')
   assert(execute([[return vim.api.nvim_get_current_win()==vim.g.original_win]]), 'inactive split took focus')
+  local pos = execute([[return vim.fn.win_screenpos(vim.g.original_win)]])
+  request('nvim_input_mouse','wheel','down','S',0,pos[1]+4,pos[2]+4)
+  vim.wait(100)
+  assert(execute([[
+    local horizontal, vertical, indicators = false, false, 0
+    for _, win in ipairs(vim.api.nvim_list_wins()) do
+      local config = vim.api.nvim_win_get_config(win)
+      if config.relative ~= '' and config.mouse then
+        local state = vim.api.nvim_win_call(win, vim.fn.winsaveview)
+        horizontal = horizontal or state.leftcol > 0
+        vertical = vertical or state.topline > 30
+      elseif config.relative ~= '' and not config.mouse then
+        indicators = indicators + 1
+      end
+    end
+    return horizontal and vertical and indicators == 4
+  ]]), 'Shift-wheel must scroll horizontally without resetting the other split or its indicators')
   request('nvim_input','<Esc>'); vim.wait(50)
   execute([[vim.api.nvim_win_close(vim.g.other_win,true);vim.api.nvim_win_set_cursor(0,{10,4})]])
   request('nvim_input','vll'); vim.wait(100)
