@@ -164,7 +164,9 @@ jobs:
         shell: bash
         run: |
           if [[ "$RUNNER_OS" == macOS ]]; then
-            brew install neovim
+            curl -fL --retry 3 https://github.com/neovim/neovim/releases/latest/download/nvim-macos-x86_64.tar.gz -o "$RUNNER_TEMP/neovim.tar.gz"
+            tar -xzf "$RUNNER_TEMP/neovim.tar.gz" -C "$RUNNER_TEMP"
+            echo "$RUNNER_TEMP/nvim-macos-x86_64/bin" >> "$GITHUB_PATH"
           else
             curl -fL --retry 3 https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz -o /tmp/nvim.tar.gz
             tar -xzf /tmp/nvim.tar.gz -C /tmp

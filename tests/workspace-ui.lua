@@ -335,10 +335,15 @@ check(vim.v.errmsg == '', 'full editor integration has no Neovim errors: ' .. vi
 W.stopped = true
 -- Test shells are deliberately persistent; close only this fixture's terminal
 -- jobs so Windows child processes cannot keep the test runner's pipes open.
+local terminal_jobs = {}
 for _, buf in ipairs(api.nvim_list_bufs()) do
   local job = vim.b[buf].terminal_job_id
-  if vim.bo[buf].buftype == 'terminal' and job then pcall(vim.fn.jobstop, job) end
+  if vim.bo[buf].buftype == 'terminal' and job then
+    terminal_jobs[#terminal_jobs + 1] = job
+    pcall(vim.fn.jobstop, job)
+  end
 end
+vim.fn.jobwait(terminal_jobs, 5000)
 print('PASS workspace UI integration with real Telescope, Neo-tree and terminal jobs')
 -- Workspace exit persistence is covered by separate fresh-process phases.
 -- End this headless fixture directly after stopping its terminal jobs: on some
