@@ -57,7 +57,15 @@ local ok, err = pcall(function()
   ]])
   request('nvim_input_mouse', 'wheel', 'down', '', 0, 5, 5)
   request('nvim_input_mouse', 'wheel', 'down', '', 0, 5, 5)
-  assert(vim.wait(1000, function() return lua([[for _, win in ipairs(vim.api.nvim_list_wins()) do if vim.api.nvim_win_get_config(win).relative ~= '' then return vim.api.nvim_win_call(win,function() return vim.fn.line('w0') > vim.g.scroll_before end) end end return false]]) end), 'mouse wheel did not scroll')
+  assert(vim.wait(1000, function() return lua([[
+    for _, win in ipairs(vim.api.nvim_list_wins()) do
+      local config = vim.api.nvim_win_get_config(win)
+      if config.relative ~= '' and config.mouse and vim.api.nvim_win_get_buf(win) == vim.api.nvim_get_current_buf() then
+        return vim.api.nvim_win_call(win,function() return vim.fn.line('w0') > vim.g.scroll_before end)
+      end
+    end
+    return false
+  ]]) end), 'mouse wheel did not scroll')
   assert(lua([[return vim.api.nvim_win_get_cursor(0)[1] == 50]]), 'mouse wheel moved an onscreen cursor')
   for _=1,8 do request('nvim_input_mouse','wheel','down','',0,5,5) end
   request('nvim_input_mouse','move','','',0,5,5);vim.wait(100)
