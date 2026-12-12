@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.7
+## 2.0.8
 
 - Scroll horizontally with Shift and the wheel. Each editor split keeps its own scroll position and shows progress on both axes while scrolling.
 - Use a translucent green navigation bar, editor preview and documentation panels with more reading space.
