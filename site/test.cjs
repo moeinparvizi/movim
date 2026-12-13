@@ -15,7 +15,7 @@ const sources = fs.readdirSync(path.resolve(__dirname, '../docs')).filter(file =
 assert.equal(index.length, sources.length, 'every source must be searchable');
 assert.equal(index[0].html, 'README.html', 'the complete index must come first');
 assert.equal(index.filter(page => /^\d\d-/.test(page.html)).length, 21, 'preserve all twenty-one chapters');
-const documents = ['index.html', 'docs-en/README.html', ...index.map(page => `docs/${page.html}`)];
+const documents = ['index.html', ...['docs','docs-en','docs-de'].flatMap(folder => index.map(page => folder + '/' + page.html))];
 const parsed = new Map(documents.map(file => [file, parseHTML(load(file)).document]));
 for (const [file, document] of parsed) {
   assert.ok(document.querySelector('.release-stamp').textContent.includes(`movim v${release.version}`), `${file}: shared version`);
@@ -57,9 +57,22 @@ const home = parsed.get('index.html');
 assert.equal(home.documentElement.lang, 'en');
 assert.equal(home.documentElement.dir, 'ltr');
 for (const link of home.querySelectorAll('[data-docs-link]')) assert.equal(link.getAttribute('href'), 'docs-en/README.html');
-for (const link of home.querySelectorAll('[data-install-link]')) assert.equal(link.getAttribute('href'), 'docs-en/README.html#installation');
+for (const link of home.querySelectorAll('[data-install-link]')) assert.equal(link.getAttribute('href'), 'docs-en/19-platform-install.html');
 assert.equal(parsed.get('docs-en/README.html').querySelector('a[lang="fa"]').getAttribute('href'), '../docs/README.html');
-assert.ok(parsed.get('docs-en/README.html').getElementById('installation'));
+for (const folder of ['docs-en','docs-de']) {
+  assert.deepEqual(JSON.parse(load(folder + '/search.json')).map(page => page.html), index.map(page => page.html));
+  for (const {html} of index) {
+    const chapter = parsed.get(folder + '/' + html);
+    assert.equal(chapter.documentElement.lang, folder.slice(5));
+    const original = parsed.get('docs/' + html);
+    for (const selector of ['article pre code', 'article table tr', 'article h2', 'article h3']) {
+      assert.equal(chapter.querySelectorAll(selector).length, original.querySelectorAll(selector).length, folder + '/' + html + ': ' + selector);
+    }
+    assert.deepEqual([...chapter.querySelectorAll('article pre code')].map(node => node.textContent), [...original.querySelectorAll('article pre code')].map(node => node.textContent));
+    assert.equal(chapter.querySelectorAll('.desktop-nav nav a').length, sources.length);
+    assert.equal(chapter.querySelector('a[lang="fa"]').getAttribute('href'), '../docs/' + html);
+  }
+}
 for (const platform of ['windows', 'macos', 'linux']) assert.ok(home.querySelector(`[data-platform="${platform}"] code`).textContent.includes("/releases/latest/download/"));
 for (const font of ['Vazirmatn.woff2', 'JetBrainsMono.woff2']) assert.equal(fs.readFileSync(path.join(out, 'fonts', font)).subarray(0, 4).toString(), 'wOF2');
 assert.deepEqual(JSON.parse(load('version.json')), { version: release.version, commit: release.commit });
@@ -109,7 +122,7 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
   assert.equal(fresh.document.documentElement.lang, 'en');
   assert.equal(fresh.document.documentElement.dir, 'ltr');
   assert.equal(fresh.document.querySelector('[data-docs-link]').getAttribute('href'), 'docs-en/README.html');
-  assert.equal(fresh.document.querySelector('[data-install-link]').getAttribute('href'), 'docs-en/README.html#installation');
+  assert.equal(fresh.document.querySelector('[data-install-link]').getAttribute('href'), 'docs-en/19-platform-install.html');
   for (const link of fresh.document.querySelectorAll('[data-guide-en]')) assert.equal(link.getAttribute('href'), link.dataset.guideEn);
   fresh.click('button.language-toggle');
   assert.equal(fresh.document.querySelector('[data-docs-link]').getAttribute('href'), 'docs/README.html');
@@ -139,20 +152,21 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
   input.dispatchEvent(new fresh.window.Event('input'));
   assert.match(fresh.document.getElementById('search-info').textContent, /پیدا نشد/);
   assert.equal(fresh.document.querySelectorAll('#search-results a').length, 0);
-  for (const lang of ['fa', 'en']) {
+  for (const lang of ['fa', 'en', 'de']) {
     const remembered = await runtime({ saved: lang });
     assert.equal(remembered.document.documentElement.lang, lang);
   }
   const blocked = await runtime({ storageBlocked: true });
   blocked.click('button.language-toggle');
-  assert.equal(blocked.document.documentElement.lang, 'fa');
+  blocked.click('button[lang="de"]');
+  assert.equal(blocked.document.documentElement.lang, 'de');
   const offline = await runtime({ offline: true });
   offline.click('[data-platform="linux"] .copy-code');
   await offline.settle();
   assert.equal(offline.clipboard[0], offline.document.querySelector('[data-platform="linux"] code').textContent);
   const docs = await runtime({ file: 'docs/01-installation.html', saved: 'en' });
   assert.equal(docs.document.documentElement.lang, 'fa', 'a Persian URL must remain Persian regardless of the homepage preference');
-  docs.click('a.language-toggle');
+  docs.click('a[lang="en"]');
   assert.equal(docs.storage.get('movim-language'), 'en');
   for (const file of ['index.html', 'docs-en/README.html']) {
     const english = await runtime({ file, saved: 'en' });
@@ -161,7 +175,7 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
     const field = english.document.getElementById('doc-search');
     field.value = 'installation';
     field.dispatchEvent(new english.window.Event('input'));
-    assert.equal(english.document.querySelector('#search-results a').getAttribute('href'), (file === 'index.html' ? 'docs-en/' : './') + 'README.html#installation');
+    assert.equal(english.document.querySelector('#search-results a').getAttribute('href'), (file === 'index.html' ? 'docs-en/' : './') + '01-installation.html');
     if (file === 'index.html') {
       english.click('[data-close-search]');
       english.click('button.language-toggle');
@@ -176,5 +190,5 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
   await failedSearch.settle();
   assert.match(failedSearch.document.getElementById('search-info').textContent, /دوباره امتحان/);
   assert.ok(failedSearch.document.querySelector('a[href="docs/README.html"]'), 'chapter index survives search failure');
-  console.log(`PASS ${sources.length} full Persian pages, links and anchors, bilingual navigation, search, previews, copy, storage and offline release handling; shared version ${release.version}.`);
+  console.log(`PASS ${sources.length} full Persian pages, links and anchors, trilingual navigation, search, previews, copy, storage and offline release handling; shared version ${release.version}.`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

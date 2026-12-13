@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.1
+
+- Match the English and German handbooks to the Persian chapters, including search and same-page language switching.
+- Reserve glass highlights for selected controls, improve contrast and fit tables to the article.
+
 ## 3.0.0
 
 - Keep horizontal scroll position when moving vertically across short lines.

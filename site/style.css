@@ -85,13 +85,12 @@ body .topbar{top:12px;width:min(1210px,calc(100% - 32px));margin:16px auto 0;bor
 .topbar .search-trigger>span[aria-hidden=true]::after{content:"";position:absolute;width:6px;height:2px;right:-1px;bottom:1px;transform:rotate(45deg);background:currentColor;border-radius:2px}
 .topbar .search-trigger kbd{line-height:1;padding:5px 7px;margin:0}
 :is(.topbar button,.topbar a:not(.logo),.button,.capture-tabs button,.copy-code,.launch-command button,.sidebar-search){
- background-image:radial-gradient(ellipse at 30% 0%,#fff2,transparent 64%);box-shadow:inset 0 1px 1px #fff3,inset 0 -1px 2px #fff1,0 3px 9px #0002;
+ background:none;border-color:transparent;box-shadow:none;color:var(--text);
  transition:transform .38s cubic-bezier(.2,1.8,.4,1),box-shadow .25s,background-color .25s
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  body :is(.topbar button,.topbar a:not(.logo),.button,.capture-tabs button,.copy-code,.launch-command button,.sidebar-search):hover{
- transform:translateY(-2px) scale(1.045);box-shadow:inset 0 1px 2px #ffffff85,inset 0 -4px 12px #ffffff1c,0 7px 20px #0004;
- background-image:radial-gradient(ellipse at 70% 0%,#ffffff40,transparent 70%)
+ transform:translateY(-1px);color:#fff;background:#ffffff12;box-shadow:none;
  }
  body :is(.topbar button,.topbar a,.button,.capture-tabs button,.copy-code,.launch-command button,.sidebar-search):active{transform:scale(.94)}
 }
@@ -99,7 +98,26 @@ body .topbar{top:12px;width:min(1210px,calc(100% - 32px));margin:16px auto 0;bor
 .docs-page .markdown blockquote{padding:16px 22px}
 .docs-page .markdown :is(h1,h2,h3){color:var(--text);scroll-margin-top:110px}
 .docs-page .markdown h1{margin-top:0}
-.docs-page .markdown table{display:block;overflow:auto}
+.docs-page .markdown table{display:table;width:100%;min-width:100%}
+.docs-page .docs-toc{overflow:auto;overscroll-behavior:contain}
+.docs-page .docs-toc nav{border:0;gap:3px}
+.docs-page .docs-toc a{border:0;margin:0;border-radius:12px;padding:7px 12px}
+.docs-page .desktop-nav{scroll-padding-block:12px;padding-block:6px}
+body :is(.topbar,.home-page,.install-shell,.markdown,.launch-command,.docs-sidebar) :is(button,a.button,.language-toggle,.download-nav,.topnav a):not([aria-selected=true]):not([aria-current]){
+ background:transparent;color:#f3f5f7;border-color:transparent;box-shadow:none
+}
+body :is(.topbar,.install-shell,.markdown,.launch-command,.docs-sidebar,.hero-actions) :is(button,a):hover:not([aria-current]):not([aria-selected=true]){
+ background:#ffffff10;color:white;border-color:transparent;box-shadow:none
+}
+body .hero-actions .button{background:none;color:white;border:0;box-shadow:none;text-decoration:underline;text-underline-offset:5px}
+body .capture-tabs{background:none}
+body .capture-tabs button:not([aria-selected=true]){background:none;box-shadow:none;color:var(--muted)}
+body :is(.docs-sidebar nav a[aria-current=page],.docs-toc nav a[aria-current=true],.capture-tabs button[aria-selected=true],.topbar [aria-current=true]){
+ border:0;border-radius:16px;background:linear-gradient(155deg,#ffffff26,#ffffff09);color:#e2ffe8;box-shadow:inset 0 1px 1px #ffffff50,inset 0 -1px 1px #ffffff24,0 3px 10px #0002
+}
+.topbar .language-toggle{padding-inline:7px;min-width:32px}
+.topbar :is(.docs-actions,.header-actions){gap:4px}
+@media(max-width:680px){.topbar .search-trigger kbd,.topbar .search-trigger span:not(:first-child),.docs-top .header-inner>.mono{display:none}.topbar :is(.docs-actions,.header-actions){gap:0}.topbar :is(.language-toggle,.search-trigger,.download-nav,.button-small){padding-inline:5px;font-size:11px}}
 .docs-page .markdown :is(td,th){padding:12px 16px}
 .docs-page .docs-layout{gap:clamp(18px,2vw,36px)}
 .docs-page .desktop-nav a[aria-current=page]{background:#c1ffcf19;border-radius:12px}

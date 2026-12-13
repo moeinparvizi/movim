@@ -1,34 +1,35 @@
 (() => {
   const home = document.body.classList.contains('home-page');
-  const translations = [...document.querySelectorAll('[data-fa]')].map(node => ({ node, fa: node.dataset.fa, en: node.innerHTML }));
+  const translations = [...document.querySelectorAll('[data-fa]')].map(node => ({ node, fa: node.dataset.fa, de: node.dataset.de, en: node.innerHTML }));
   let language = document.documentElement.lang;
   if (home) {
-    try { if (['fa', 'en'].includes(localStorage.getItem('movim-language'))) language = localStorage.getItem('movim-language'); } catch (_) {}
+    try { if (['fa', 'en', 'de'].includes(localStorage.getItem('movim-language'))) language = localStorage.getItem('movim-language'); } catch (_) {}
   }
   const fa = () => language === 'fa';
-  const toggle = document.querySelector('button.language-toggle');
+  const de = () => language === 'de';
+  const toggles = document.querySelectorAll('button.language-toggle');
+  const docsRoot = () => fa() ? 'docs/' : de() ? 'docs-de/' : 'docs-en/';
   function renderLanguage() {
     if (!home) return;
     document.documentElement.lang = language;
     document.documentElement.dir = fa() ? 'rtl' : 'ltr';
-    translations.forEach(item => { item.node.innerHTML = fa() ? item.fa : item.en; });
-    toggle.textContent = fa() ? 'EN' : 'فارسی';
-    toggle.setAttribute('aria-label', fa() ? 'Switch to English' : 'تغییر زبان به فارسی');
-    document.title = fa() ? 'موویم | ویرایشگر و راهنمای نصب' : 'movim | Editor and installation';
-    document.querySelector('[data-nav-label]')?.setAttribute('aria-label', fa() ? 'ناوبری اصلی' : 'Main navigation');
-    document.querySelector('[data-editor-label]')?.setAttribute('aria-label', fa() ? 'پیش‌نمایش تعاملی محیط movim' : 'Interactive preview of movim');
-    document.querySelectorAll('[data-docs-link]').forEach(link => { link.href = fa() ? 'docs/README.html' : 'docs-en/README.html'; });
-    document.querySelectorAll('[data-install-link]').forEach(link => { link.href = fa() ? 'docs/19-platform-install.html' : 'docs-en/README.html#installation'; });
+    translations.forEach(item => { item.node.innerHTML = item[language]; });
+    toggles.forEach(button => button.setAttribute('aria-current', String(button.lang === language)));
+    document.title = fa() ? 'موویم | ویرایشگر و راهنمای نصب' : de() ? 'movim | Editor und Installation' : 'movim | Editor and installation';
+    document.querySelector('[data-nav-label]')?.setAttribute('aria-label', fa() ? 'ناوبری اصلی' : de() ? 'Hauptnavigation' : 'Main navigation');
+    document.querySelector('[data-editor-label]')?.setAttribute('aria-label', fa() ? 'پیش‌نمایش تعاملی محیط movim' : de() ? 'Interaktive Vorschau von Movim' : 'Interactive preview of movim');
+    document.querySelectorAll('[data-docs-link]').forEach(link => { link.href = docsRoot() + 'README.html'; });
+    document.querySelectorAll('[data-install-link]').forEach(link => { link.href = docsRoot() + '19-platform-install.html'; });
     document.querySelectorAll('[data-guide-fa]').forEach(link => { link.href = fa() ? link.dataset.guideFa : link.dataset.guideEn; });
-    document.querySelectorAll('[data-open-search]').forEach(button => button.setAttribute('aria-label', fa() ? 'جست‌وجوی مستندات' : 'Search documentation'));
-    document.querySelector('[data-copy-label]')?.setAttribute('aria-label', fa() ? 'کپی دستور' : 'Copy command');
+    document.querySelectorAll('[data-open-search]').forEach(button => button.setAttribute('aria-label', fa() ? 'جست‌وجوی مستندات' : de() ? 'Handbuch durchsuchen' : 'Search documentation'));
+    document.querySelector('[data-copy-label]')?.setAttribute('aria-label', fa() ? 'کپی دستور' : de() ? 'Befehl kopieren' : 'Copy command');
 
   }
-  toggle?.addEventListener('click', () => {
-    language = fa() ? 'en' : 'fa';
+  toggles.forEach(button => button.addEventListener('click', () => {
+    language = button.lang;
     try { localStorage.setItem('movim-language', language); } catch (_) {}
     renderLanguage();
-  });
+  }));
   renderLanguage();
   document.querySelectorAll('a.language-toggle').forEach(link => link.addEventListener('click', () => { try { localStorage.setItem('movim-language', link.lang); } catch (_) {} }));
   document.querySelectorAll('.docs-page a[href="../index.html"], .docs-page a[href="../index.html#download"]').forEach(link => link.addEventListener('click', () => { try { localStorage.setItem('movim-language', language); } catch (_) {} }));
@@ -60,9 +61,9 @@
     const original = button.textContent;
     try {
       await navigator.clipboard.writeText(text);
-      button.textContent = fa() ? 'کپی شد ✓' : 'Copied ✓';
+      button.textContent = fa() ? 'کپی شد ✓' : de() ? 'Kopiert ✓' : 'Copied ✓';
     } catch (_) {
-      button.textContent = fa() ? 'متن را انتخاب کن' : 'Select the text';
+      button.textContent = fa() ? 'متن را انتخاب کن' : de() ? 'Text auswählen' : 'Select the text';
     }
     setTimeout(() => { button.textContent = original; }, 1800);
   }));
@@ -74,15 +75,15 @@
   let pages = null;
   let loading = null;
   let searchFailed = false;
-  const rootForLanguage = () => home ? (fa() ? 'docs/' : 'docs-en/') : './';
+  const rootForLanguage = () => home ? docsRoot() : './';
   let searchRoot;
-  if (!home && !fa()) translations.forEach(item => { item.node.innerHTML = item.en; });
+  if (!home) translations.forEach(item => { item.node.innerHTML = item[language]; });
   function renderSearch() {
     results.replaceChildren();
-    if (searchFailed) { info.textContent = fa() ? 'جست‌وجو بارگیری نشد. فهرست فصل‌ها همچنان در دسترس است؛ دوباره امتحان کن.' : 'Search could not load. The chapter index is still available; try again.'; return; }
-    if (!pages) { info.textContent = fa() ? 'در حال بارگیری فهرست…' : 'Loading documentation…'; return; }
+    if (searchFailed) { info.textContent = fa() ? 'جست‌وجو بارگیری نشد. فهرست فصل‌ها همچنان در دسترس است؛ دوباره امتحان کن.' : de() ? 'Suche nicht verfügbar. Das Inhaltsverzeichnis ist weiterhin verfügbar.' : 'Search could not load. The chapter index is still available; try again.'; return; }
+    if (!pages) { info.textContent = fa() ? 'در حال بارگیری فهرست…' : de() ? 'Handbuch wird geladen…' : 'Loading documentation…'; return; }
     const matches = window.movimSearch.searchPages(pages, input.value);
-    info.textContent = input.value.trim() ? (matches.length ? (fa() ? `${matches.length.toLocaleString('fa')} نتیجه` : `${matches.length} results`) : (fa() ? 'نتیجه‌ای پیدا نشد. عبارت دیگری امتحان کن.' : 'No results. Try another search.')) : (fa() ? 'شروع مطالعه؛ یا در متن تمام فصل‌ها جست‌وجو کن.' : 'Search any section of the English guide.');
+    info.textContent = input.value.trim() ? (matches.length ? (fa() ? `${matches.length.toLocaleString('fa')} نتیجه` : de() ? `${matches.length} Treffer` : `${matches.length} results`) : (fa() ? 'نتیجه‌ای پیدا نشد. عبارت دیگری امتحان کن.' : de() ? 'Keine Treffer. Versuche einen anderen Suchbegriff.' : 'No results. Try another search.')) : (fa() ? 'شروع مطالعه؛ یا در متن تمام فصل‌ها جست‌وجو کن.' : de() ? 'Alle Kapitel durchsuchen.' : 'Search any section of the English guide.');
     matches.forEach(page => {
       const item = document.createElement('li');
       const link = document.createElement('a');
@@ -105,10 +106,10 @@
       searchRoot = root; pages = null; loading = null; searchFailed = false;
     }
     dialog.dir = fa() ? 'rtl' : 'ltr';
-    input.placeholder = fa() ? 'مثلاً دیباگ، تم یا Space ff…' : 'Search the English guide…';
-    document.getElementById('search-title').textContent = fa() ? 'جست‌وجوی مستندات' : 'Search documentation';
-    dialog.querySelector('[data-close-search]').setAttribute('aria-label', fa() ? 'بستن جست‌وجو' : 'Close search');
-    results.setAttribute('aria-label', fa() ? 'نتایج جست‌وجو' : 'Search results');
+    input.placeholder = fa() ? 'مثلاً دیباگ، تم یا Space ff…' : de() ? 'Handbuch durchsuchen…' : 'Search the English guide…';
+    document.getElementById('search-title').textContent = fa() ? 'جست‌وجوی مستندات' : de() ? 'Handbuch durchsuchen' : 'Search documentation';
+    dialog.querySelector('[data-close-search]').setAttribute('aria-label', fa() ? 'بستن جست‌وجو' : de() ? 'Suche schließen' : 'Close search');
+    results.setAttribute('aria-label', fa() ? 'نتایج جست‌وجو' : de() ? 'Suchergebnisse' : 'Search results');
     if (!dialog.open) dialog.showModal();
     input.focus();
     renderSearch();

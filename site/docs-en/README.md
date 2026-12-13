@@ -10,7 +10,7 @@ Open `:Database` (Space r D), press a to add a connection, s to inspect its sche
 
 ## Website and documentation languages
 
-The website opens in English by default. Choose **فارسی** for Persian; the preference is saved for later visits. Documentation links follow the selected language. The **فارسی** link in this guide opens the complete Persian handbook: 20 chapters and five practical references, all preserved alongside the chapter index. The Persian handbook includes the detailed tutorials rather than only this English overview.
+The full handbook is available in English, Persian and German. Choose EN, FA or DE in the header to switch languages without leaving the current chapter. The website starts in English and remembers your choice.
 
 Use `Ctrl+K`, `Cmd+K`, or `/` to search the guide in the current language. Results link to English sections or Persian chapters and include content snippets and filenames. Arrow keys move between results, Enter opens a result, and Escape closes search. On mobile, use the search button and expandable chapter index. Document pages include heading permalinks, an on-page contents list, previous/next chapters, scrollable tables and code-copy buttons. The homepage has keyboard-accessible code, terminal and Git preview tabs. Webfonts are hosted with the site and respect reduced-motion preferences.
 
