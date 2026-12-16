@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.3
+
+- Keep the new button colors on the website's expanded installation panels, including the Copy buttons and their hover state.
+
 ## 3.0.2
 
 - Keep the scrolled view in place when the mouse wheel goes idle.

@@ -103,10 +103,10 @@ body .topbar{top:12px;width:min(1210px,calc(100% - 32px));margin:16px auto 0;bor
 .docs-page .docs-toc nav{border:0;gap:3px}
 .docs-page .docs-toc a{border:0;margin:0;border-radius:12px;padding:7px 12px}
 .docs-page .desktop-nav{scroll-padding-block:12px;padding-block:6px}
-body :is(.topbar,.home-page,.install-shell,.markdown,.launch-command,.docs-sidebar) :is(button,a.button,.language-toggle,.download-nav,.topnav a):not([aria-selected=true]):not([aria-current]){
+body :is(.topbar,.home-page,.install-shell,.markdown,.launch-command,.docs-sidebar) :is(button,a.button,.language-toggle,.download-nav,.topnav a):where(:not([aria-selected=true]):not([aria-current])){
  background:transparent;color:#f3f5f7;border-color:transparent;box-shadow:none
 }
-body :is(.topbar,.install-shell,.markdown,.launch-command,.docs-sidebar,.hero-actions) :is(button,a):hover:not([aria-current]):not([aria-selected=true]){
+body :is(.topbar,.install-shell,.markdown,.launch-command,.docs-sidebar,.hero-actions) :is(button,a):hover:where(:not([aria-current]):not([aria-selected=true])){
  background:#ffffff10;color:white;border-color:transparent;box-shadow:none
 }
 body .hero-actions .button{background:none;color:white;border:0;box-shadow:none;text-decoration:underline;text-underline-offset:5px}
