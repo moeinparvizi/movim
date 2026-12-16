@@ -175,7 +175,11 @@ function M.runs(line, cursor, screenrow)
 end
 
 function M.setup()
-  M.set_renderer(vim.env.MOVIM_TERMINAL == '1' and "terminal" or "editor", false)
+  -- iTerm2 has enabled shaping and bidi by default since the 3.6 series.
+  local iterm_major, iterm_minor = (vim.env.TERM_PROGRAM_VERSION or ''):match('^(%d+)%.(%d+)')
+  local iterm_bidi = vim.env.TERM_PROGRAM == 'iTerm.app' and iterm_major
+    and (tonumber(iterm_major) > 3 or (iterm_major == '3' and tonumber(iterm_minor) >= 6))
+  M.set_renderer((vim.env.MOVIM_TERMINAL == '1' or iterm_bidi) and "terminal" or "editor", false)
   if vim.fn.filereadable(renderer_path) == 1 then
     local ok, lines = pcall(vim.fn.readfile, renderer_path)
     if ok and (lines[1] == "editor" or lines[1] == "terminal" or lines[1] == "shape") then

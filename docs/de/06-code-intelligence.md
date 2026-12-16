@@ -17,6 +17,8 @@ LSP steht für Language Server Protocol – dieselbe Engine, die WebStorm verwen
 
 Vorlagen `*.component.html` und HTML-Dateien innerhalb eines Projekts mit `angular.json` Sie werden mit der Angular-Syntax gezeichnet; einschließlich `@if`, Bindungen, Aufrufe und Angular Material-Tags. Inline-Vorlagen in `@Component` Sie verwenden auch den entsprechenden Parser. Die endgültige Farbe ergibt sich aus dem gewählten Thema. Parser für Windows x64, Mac Intel/Apple Silicon und Linux x64/ARM64 sind in der Version enthalten; Auf anderen Architekturen wird die HTML-Farbgebung ersetzt. Für die Fertigstellung und Fehlererkennung sind weiterhin Angular-Sprachserver- und Projektabhängigkeiten erforderlich.
 
+Eigene Tags wie `app-sama-table` und `app-sama-filter` haben eine andere Farbe als ihre Attribute. Operatoren wie `?`, `?.` und `??` erhalten in Angular, JavaScript und TypeScript eine eigene Farbe.
+
 ## Autovervollständigung (blink.cmp)
 
 Es erscheint, während Sie tippen. Daneben ist auch das Dokumentationsfenster geöffnet (wie bei Webstorm).

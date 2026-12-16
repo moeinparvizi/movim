@@ -17,6 +17,8 @@ LSP stands for Language Server Protocol — the same engine that WebStorm uses (
 
 Templates `*.component.html` and HTML files inside a project with `angular.json` They are painted with the Angular syntax; including `@if`, bindings, calls, and Angular Material tags. Inline templates in `@Component` They also use the relevant parser. The final color comes from the chosen theme. Windows x64, Mac Intel/Apple Silicon and Linux x64/ARM64 parsers are included with the version; On other architectures HTML coloring is replaced. Completion and error detection still require Angular language server and project dependencies.
 
+Custom tags such as `app-sama-table` and `app-sama-filter` use a different color from their attributes. Question-mark operators such as `?`, `?.` and `??` have their own color in Angular, JavaScript and TypeScript.
+
 ## autocomplete (blink.cmp)
 
 It appears as you type; The documentation window is also open next to it (like Webstorm).

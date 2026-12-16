@@ -79,4 +79,6 @@ im Modus `editor`, Änderung der Anzeige in Datei, Sucheingabe und Terminalberei
 
 bestellen `:PersianRenderer terminal` überlässt die Textformatierung und -ausrichtung dem Terminal und deaktiviert die Änderung der Movim-Anzeige; Diese Auswahl wird für den nächsten Lauf gespeichert. Verwenden Sie es nur, wenn das Terminal tatsächlich über bidirektionales Rendering verfügt. Um zur MOVIM-Demo-Modifikation zurückzukehren, `:PersianRenderer editor` Führen Sie die aus
 
+Ab iTerm2 3.6 übernimmt iTerm2 standardmäßig die Formung und Reihenfolge persischer Schrift in movim. Ist **Enable support for right-to-left scripts** in iTerm2 deaktiviert, verwenden Sie `:PersianRenderer editor`. Eine gespeicherte Auswahl hat Vorrang.
+
 In Windows Terminal 1.18 der alte DirectWrite-Modus mit Einstellung `"experimental.useAtlasEngine": false` Im Profil kann zusätzlich der Status angegeben werden `terminal` verwendet werden Um die Änderung der Rendering-Engine anzuwenden, öffnen Sie eine neue Instanz des Profils. Diese Einstellung ist spezifisch für die alte Engine; Gehen Sie nicht davon aus, dass es in neuen Versionen existiert oder unterstützt wird. Das Synchronisieren des Terminal-Renderings und das erneute Rendern des Textes im Editor kann die Farsi-Reihenfolge zerstören. Die Auswahl der Schriftart allein löst diesen Konflikt nicht.

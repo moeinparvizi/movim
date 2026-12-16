@@ -163,16 +163,25 @@ function M.setup()
   end
   vim.on_key(function(key, typed)
     if not next(views) or internal then return end
+    -- Idle and UI events can reach on_key without a physical keypress.
+    if typed == '' then return end
     local name = vim.fn.keytrans((typed ~= '' and typed) or key)
-    if name:find('ScrollWheel', 1, true) or name:find('MouseMove', 1, true) or name == '<Cmd>' then return end
+    if name:find('ScrollWheel', 1, true) or name:find('MouseMove', 1, true) or name == '<Cmd>'
+        or name == '<Ignore>' or name == '<CursorHold>' or name == '<FocusGained>' then return end
     -- The multicursor mapping reads the passive view's mouse coordinates while
     -- keeping the real editing cursor where it was.
     if name:find('C%-LeftMouse') or name:find('C%-LeftRelease') then return end
     M.close(name:find('Mouse', 1, true) ~= nil)
   end, namespace)
-  api.nvim_create_autocmd({ 'WinLeave', 'BufLeave', 'VimResized', 'WinResized', 'TabLeave', 'TextChanged', 'TextChangedI' }, {
+  api.nvim_create_autocmd({ 'WinLeave', 'BufLeave', 'VimResized', 'TabLeave', 'TextChanged', 'TextChangedI' }, {
     group = api.nvim_create_augroup('movim-mouse-scroll', { clear = true }), callback = function() M.close() end,
   })
+  api.nvim_create_autocmd('WinResized', { group = 'movim-mouse-scroll', callback = function()
+    -- The scrollbar floats also emit WinResized when their thumbs change size.
+    for _, win in ipairs(vim.v.event.windows) do
+      if valid(win) and api.nvim_win_get_config(win).relative == '' then M.close(); return end
+    end
+  end })
   api.nvim_create_autocmd('WinClosed', { group = 'movim-mouse-scroll', callback = function(event)
     local id = tonumber(event.match)
     local saved = views[id] or by_window[id]

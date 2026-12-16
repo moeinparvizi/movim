@@ -81,7 +81,7 @@ In Neo-tree, press **I** on a file/folder to hide entries with that name in the 
 
 Selecting a word or single-line text softly highlights its exact occurrences in the same window until the selection ends. Ctrl+Click adds or removes a cursor in Normal and Insert modes; configure the terminal to pass Ctrl+Click through if it intercepts links.
 
-Vertical and horizontal mouse scrolling preserve the editing cursor and selection even when the cursor goes offscreen. Typing or keyboard navigation returns to that editing position; clicking visible text selects a new position. Ctrl+Click also adds a cursor in scrolled text. Scrolling another split keeps keyboard focus in the original split.
+Vertical and horizontal mouse scrolling preserve the editing cursor and selection even when the cursor goes offscreen. The view stays in place when you pause. Typing or keyboard navigation returns to the editing position, and clicking visible text selects a new position. Ctrl+Click also adds a cursor in scrolled text. Scrolling another split keeps keyboard focus in the original split.
 
 Hold Shift and scroll down to pan right, or up to pan left, in terminals that forward modified wheel events. Each split keeps a separate scroll view. Scrolling vertically past short lines preserves your horizontal position. While scrolling, the right and bottom edges indicate vertical and horizontal progress when content overflows.
 
@@ -90,6 +90,8 @@ Completion, diagnostics, hover, definition and rename use language servers. Inst
 Pause the mouse over a function, method or other symbol to see the language server's documentation in a small popup; moving the mouse or typing dismisses it. This requires a terminal that reports mouse movement and an attached server that supports hover. `K` and `Ctrl+Q` remain available for keyboard documentation.
 
 Angular `*.component.html` templates, HTML files under an `angular.json` project and inline `@Component` templates use a bundled Angular parser for control flow such as `@if`, bindings, calls and Material tags. The selected theme supplies the colors; completion and diagnostics still require the Angular language server and project dependencies. Parsers are bundled for Windows x64, macOS Intel/Apple Silicon and Linux x64/ARM64; unsupported architectures fall back to HTML highlighting.
+
+Custom tags such as `app-sama-table` and `app-sama-filter` use a different color from their attributes. Question-mark operators such as `?`, `?.` and `??` have their own color in Angular, JavaScript and TypeScript.
 
 ## Tasks, terminals and debugging
 
@@ -156,6 +158,8 @@ Use `:PersianRenderer terminal` only with a terminal that provides bidi shaping 
 Editor rendering also covers search prompts and terminal panels. Common Persian phrases can contain Latin words and dotted version numbers without reversing those tokens. The terminal font must include Persian glyphs.
 
 If letters appear in the right order but do not join, try `:PersianRenderer shape`. Neovim shapes the letters without movim reversing the text. The choice is saved for that terminal.
+
+Starting with iTerm2 3.6, movim uses iTerm2 for Persian shaping and text ordering by default. If **Enable support for right-to-left scripts** is off in iTerm2, run `:PersianRenderer editor`. A saved renderer choice takes precedence.
 
 For Windows Terminal 1.18, the legacy DirectWrite renderer can be selected with `"experimental.useAtlasEngine": false` in the profile. Open a new profile instance after changing the engine. Do not assume this legacy engine option is available in newer versions. A suitable font alone cannot fix text that is reordered twice. The legacy-terminal combination requires visual verification on the target terminal.
 

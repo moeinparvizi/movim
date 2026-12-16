@@ -79,4 +79,6 @@ in mode `editor`, modification of display in file, search input and terminal pan
 
 order `:PersianRenderer terminal` leaves text formatting and orientation to the terminal and disables movim display modification; This selection is saved for the next run. Only use it when the terminal actually has two-way rendering. To return to the movim demo modification, `:PersianRenderer editor` run the
 
+Starting with iTerm2 3.6, movim uses iTerm2 for Persian shaping and text ordering by default. If **Enable support for right-to-left scripts** is off in iTerm2, run `:PersianRenderer editor`. A saved renderer choice takes precedence.
+
 In Windows Terminal 1.18, the old DirectWrite mode with setting `"experimental.useAtlasEngine": false` In the profile, it can be accompanied by the status `terminal` be used To apply the rendering engine change, open a new instance of the profile. This setting is specific to the old engine; Do not assume its existence or support in new versions. Synchronizing the terminal rendering and rendering the text again in the editor can break the Farsi order. Selecting the font alone does not resolve this conflict.

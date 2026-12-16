@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.2
+
+- Keep the scrolled view in place when the mouse wheel goes idle.
+- Color Angular component tags and their attributes separately in every theme. Highlight question-mark operators in Angular, JavaScript and TypeScript.
+- Use iTerm2's native Persian rendering by default from iTerm2 3.6 onward, while honoring saved renderer settings.
+- Improve label contrast on the website's install, search, language and copy controls.
+
 ## 3.0.1
 
 - Match the English and German handbooks to the Persian chapters, including search and same-page language switching.

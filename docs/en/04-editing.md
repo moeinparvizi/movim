@@ -6,6 +6,8 @@ By selecting a single word or text, its exact matches are highlighted in the sam
 
 Vertical and horizontal scrolling of the mouse preserves the editing and selection of the text, even if the cursor line leaves the screen. By continuing to type or move with the keyboard, the view will return to the editing place; By clicking on the visible text, you select the new location. `Ctrl+Click` It also adds a cursor after scrolling. Scrolling on the side window does not change the type focus.
 
+The scrolled view stays in place when you pause after using the mouse wheel.
+
 | the key | work |
 |---|---|
 | **Ctrl+Click** | Add a new cursor on the same point (exactly the same as the webstorm!) |

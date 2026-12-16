@@ -115,6 +115,20 @@ body .capture-tabs button:not([aria-selected=true]){background:none;box-shadow:n
 body :is(.docs-sidebar nav a[aria-current=page],.docs-toc nav a[aria-current=true],.capture-tabs button[aria-selected=true],.topbar [aria-current=true]){
  border:0;border-radius:16px;background:linear-gradient(155deg,#ffffff26,#ffffff09);color:#e2ffe8;box-shadow:inset 0 1px 1px #ffffff50,inset 0 -1px 1px #ffffff24,0 3px 10px #0002
 }
+body :is(.topbar,.hero-actions) :is(a.button:not(.button-ghost),a.download-nav):is(:link,:visited){
+ background:#c7f0d2;color:#12271a;border:1px solid #c7f0d2;text-decoration:none
+}
+body :is(.topbar,.hero-actions) :is(a.button:not(.button-ghost),a.download-nav):hover{
+ background:#e2ffea;color:#12271a;border-color:#e2ffea
+}
+body :is(.topbar,.docs-sidebar,.install-shell,.markdown,.launch-command,.search-dialog)
+ :is(button.search-trigger,button.copy-code,button[data-copy],button[data-close-search],.language-toggle):not([aria-current=true]){
+ background:#242b28;color:#f5faf7;border:1px solid #78867d
+}
+body :is(.topbar,.docs-sidebar,.install-shell,.markdown,.launch-command,.search-dialog)
+ :is(button.search-trigger,button.copy-code,button[data-copy],button[data-close-search],.language-toggle):not([aria-current=true]):hover{
+ background:#39453d;color:#fff;border-color:#abb9af
+}
 .topbar .language-toggle{padding-inline:7px;min-width:32px}
 .topbar :is(.docs-actions,.header-actions){gap:4px}
 @media(max-width:680px){.topbar .search-trigger kbd,.topbar .search-trigger span:not(:first-child),.docs-top .header-inner>.mono{display:none}.topbar :is(.docs-actions,.header-actions){gap:0}.topbar :is(.language-toggle,.search-trigger,.download-nav,.button-small){padding-inline:5px;font-size:11px}}

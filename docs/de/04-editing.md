@@ -6,6 +6,8 @@ Wenn Sie ein einzelnes Wort oder einen einzelnen Text auswählen, werden dessen 
 
 Durch vertikales und horizontales Scrollen der Maus bleibt die Bearbeitung und Auswahl des Textes erhalten, auch wenn die Cursorlinie den Bildschirm verlässt. Durch weiteres Tippen oder Bewegen mit der Tastatur kehrt die Ansicht zum Bearbeitungsort zurück; Durch Klicken auf den sichtbaren Text wählen Sie den neuen Standort aus. `Ctrl+Click` Außerdem wird nach dem Scrollen ein Cursor hinzugefügt. Durch Scrollen im Seitenfenster ändert sich der Textfokus nicht.
 
+Nach einer Pause am Mausrad bleibt die gescrollte Ansicht an ihrer Position.
+
 | der Schlüssel | Arbeit |
 |---|---|
 | **Ctrl+Click** | Fügen Sie am selben Punkt einen neuen Cursor hinzu (genau derselbe wie beim Webstorm!) |

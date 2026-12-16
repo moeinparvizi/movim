@@ -1,5 +1,35 @@
 -- Angular templates need the Angular grammar, including when they use @if.
 local M = {}
+
+local function syntax_colors()
+  local function foreground(group)
+    return vim.api.nvim_get_hl(0, { name = group, link = false, create = false }).fg
+  end
+  local taken = {}
+  for _, group in ipairs({ '@tag.angular', '@tag', '@tag.attribute.angular', '@tag.attribute',
+    '@keyword.angular', '@keyword', '@operator', '@punctuation.delimiter', '@punctuation.special', 'Normal' }) do
+    local color = foreground(group)
+    if color then taken[color] = true end
+  end
+  local function set(group, candidates, fallbacks)
+    for _, candidate in ipairs(vim.list_extend(candidates, fallbacks)) do
+      local color = type(candidate) == 'number' and candidate or foreground(candidate)
+      if color and not taken[color] then
+        vim.api.nvim_set_hl(0, group, { fg = color })
+        taken[color] = true
+        return
+      end
+    end
+  end
+  local light = vim.o.background == 'light'
+  set('@tag.component.angular', { '@type', 'Type', 'Special' },
+    light and { 0x005a86, 0x00594c, 0x234bb0 } or { 0x76d9ff, 0x7ae2c1, 0x9eb7ff })
+  set('@tag.attribute.component.angular', { '@property', 'Identifier', 'Constant' },
+    light and { 0x8a3766, 0x903e00, 0x7244a3 } or { 0xffb3d9, 0xffb574, 0xd5a8ff })
+  set('@operator.question', { '@number', '@constant', 'Special' },
+    light and { 0x834500, 0x613a9e, 0x005464 } or { 0xfbce77, 0xd6acff, 0x6ce1dc })
+end
+
 function M.setup()
   vim.filetype.add({ pattern = {
     ['.*%.component%.html'] = 'htmlangular',
@@ -11,6 +41,12 @@ function M.setup()
   local osname = system == 'Windows_NT' and 'windows' or system == 'Darwin' and 'macos' or system == 'Linux' and 'linux'
   local arch = jit.arch == 'x64' and 'x64' or jit.arch == 'arm64' and 'arm64'
   local root = vim.fn.fnamemodify(debug.getinfo(1, 'S').source:sub(2), ':p:h:h')
+  vim.opt.runtimepath:prepend(vim.fs.joinpath(root, 'movim-syntax'))
+  vim.api.nvim_create_autocmd('ColorScheme', {
+    group = vim.api.nvim_create_augroup('MovimSyntaxColors', { clear = true }),
+    callback = syntax_colors,
+  })
+  syntax_colors()
   local path = osname and arch and vim.fs.joinpath(root, 'parsers', osname .. '-' .. arch, 'angular.so')
   local ok, loaded = false, false
   if path and vim.fn.filereadable(path) == 1 then ok, loaded = pcall(vim.treesitter.language.add, 'angular', { path = path }) end

@@ -11,6 +11,7 @@ local ok, failure = pcall(function()
   execute([[
     vim.opt.rtp:prepend(...)
     vim.o.mouse = 'a'; vim.o.scrolloff = 0; vim.o.wrap = false
+    vim.o.updatetime = 250
     local lines = {}; for i=1,250 do lines[i]=('line %03d  '):format(i)..string.rep('long text ',30) end
     for row = 30, 55 do lines[row] = 'short' end
     vim.api.nvim_buf_set_lines(0,0,-1,false,lines)
@@ -52,6 +53,20 @@ local ok, failure = pcall(function()
   assert(shifted and shifted > 0, 'horizontal scroll did not persist')
   wheel('down', 12)
   assert(offset() == shifted, 'vertical scroll returned to the start of the line')
+  execute([[
+    local scratch = vim.api.nvim_create_buf(false, true)
+    local float = vim.api.nvim_open_win(scratch, false, {
+      relative = 'editor', row = 1, col = 1, width = 8, height = 1,
+      focusable = false, mouse = false, style = 'minimal',
+    })
+    vim.cmd('redraw')
+    vim.api.nvim_win_set_width(float, 12)
+    vim.cmd('redraw')
+    vim.api.nvim_win_close(float, true)
+  ]])
+  request('nvim_input', '<Ignore>')
+  vim.wait(1300)
+  assert(offset() == shifted, 'horizontal offset disappeared while the wheel was idle')
   assert(vim.deep_equal(before,execute([[return vim.api.nvim_win_get_cursor(vim.g.original_win)]])), 'horizontal wheel changed cursor')
   request('nvim_input','<Esc>'); vim.wait(50)
   wheel('down',15)
