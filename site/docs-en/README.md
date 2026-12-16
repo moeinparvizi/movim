@@ -93,6 +93,8 @@ Angular `*.component.html` templates, HTML files under an `angular.json` project
 
 Custom tags such as `app-sama-table` and `app-sama-filter` use a different color from their attributes. Question-mark operators such as `?`, `?.` and `??` have their own color in Angular, JavaScript and TypeScript.
 
+In JSX and TSX, component tags like `SmartSearch` and `Icons.User`, attributes like `onSubmit`, and keys inside `style={{ ... }}` use distinct colors. The ternary `?` also stands out from nearby numbers.
+
 ## Tasks, terminals and debugging
 
 Click in the terminal panel to resume typing. Press `Ctrl+W`, then an arrow or `h`, `j`, `k`, `l` to focus an adjacent window.

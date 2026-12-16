@@ -2,8 +2,7 @@
 
 ([
   "?"
-  "?."
   "??"
   "??="
  ] @operator.question
- (#set! priority 110))
+ (#set! priority 130))

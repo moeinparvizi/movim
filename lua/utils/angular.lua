@@ -7,15 +7,18 @@ local function syntax_colors()
   end
   local taken = {}
   for _, group in ipairs({ '@tag.angular', '@tag', '@tag.attribute.angular', '@tag.attribute',
-    '@keyword.angular', '@keyword', '@operator', '@punctuation.delimiter', '@punctuation.special', 'Normal' }) do
+    '@keyword.angular', '@keyword', '@operator', '@punctuation.delimiter', '@punctuation.special',
+    '@tag.builtin', '@tag.builtin.tsx', '@tag.builtin.javascript',
+    '@number', '@number.tsx', 'Number', '@constant', 'Constant', '@string', 'String',
+    '@property', '@property.tsx', '@lsp.type.property', 'Normal' }) do
     local color = foreground(group)
     if color then taken[color] = true end
   end
-  local function set(group, candidates, fallbacks)
+  local function set(group, candidates, fallbacks, bold)
     for _, candidate in ipairs(vim.list_extend(candidates, fallbacks)) do
       local color = type(candidate) == 'number' and candidate or foreground(candidate)
       if color and not taken[color] then
-        vim.api.nvim_set_hl(0, group, { fg = color })
+        vim.api.nvim_set_hl(0, group, { fg = color, bold = bold })
         taken[color] = true
         return
       end
@@ -26,8 +29,14 @@ local function syntax_colors()
     light and { 0x005a86, 0x00594c, 0x234bb0 } or { 0x76d9ff, 0x7ae2c1, 0x9eb7ff })
   set('@tag.attribute.component.angular', { '@property', 'Identifier', 'Constant' },
     light and { 0x8a3766, 0x903e00, 0x7244a3 } or { 0xffb3d9, 0xffb574, 0xd5a8ff })
-  set('@operator.question', { '@number', '@constant', 'Special' },
-    light and { 0x834500, 0x613a9e, 0x005464 } or { 0xfbce77, 0xd6acff, 0x6ce1dc })
+  set('@operator.question', {},
+    light and { 0x875000, 0x713b04, 0x955217 } or { 0xffd477, 0xffcb65, 0xffc257 }, true)
+  set('@tag.component.jsx', {},
+    light and { 0x7044a6, 0x61348f, 0x7846a6 } or { 0xdab6ff, 0xd1a5ff, 0xe4c6ff }, true)
+  set('@tag.attribute.jsx', {},
+    light and { 0x923c61, 0x87314f, 0x993c66 } or { 0xffb3d2, 0xffa4c7, 0xffc1da })
+  set('@property.jsx.style', {},
+    light and { 0x176457, 0x0b5548, 0x216858 } or { 0x85e2d3, 0x74d9c8, 0x9debdc })
 end
 
 function M.setup()

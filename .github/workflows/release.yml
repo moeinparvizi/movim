@@ -76,6 +76,9 @@ jobs:
       - name: Test Angular templates and themes
         shell: powershell
         run: ./neovim/start-webstorm.ps1 --headless -l ./neovim/tests/angular.lua
+      - name: Test JSX and TSX colors
+        shell: powershell
+        run: ./neovim/start-webstorm.ps1 --headless -l ./neovim/tests/jsx-colors.lua
       - name: Install and validate in a fresh directory
         shell: powershell
         run: |

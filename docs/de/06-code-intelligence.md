@@ -19,6 +19,8 @@ Vorlagen `*.component.html` und HTML-Dateien innerhalb eines Projekts mit `angul
 
 Eigene Tags wie `app-sama-table` und `app-sama-filter` haben eine andere Farbe als ihre Attribute. Operatoren wie `?`, `?.` und `??` erhalten in Angular, JavaScript und TypeScript eine eigene Farbe.
 
+In JSX und TSX erhalten Komponententags wie `SmartSearch` und `Icons.User`, Attribute wie `onSubmit` und Schlüssel in `style={{ ... }}` unterschiedliche Farben. Das ternäre `?` hebt sich von Zahlen ab.
+
 ## Autovervollständigung (blink.cmp)
 
 Es erscheint, während Sie tippen. Daneben ist auch das Dokumentationsfenster geöffnet (wie bei Webstorm).

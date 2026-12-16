@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.4
+
+- Give JSX and TSX component names, attributes and inline style keys distinct colors across themes.
+- Distinguish question-mark operators from numbers, and use the correct optional-chain query for the JavaScript parser.
+
 ## 3.0.3
 
 - Keep the new button colors on the website's expanded installation panels, including the Copy buttons and their hover state.
