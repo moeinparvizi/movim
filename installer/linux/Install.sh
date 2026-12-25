@@ -17,6 +17,9 @@ CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 CONFIG_DIR="$CONFIG_HOME/movim"
 BIN_DIR="$HOME/.local/bin"
 mkdir -p "$CONFIG_HOME" "$BIN_DIR"
+if ! bash "$SCRIPT_DIR/install-lazygit.sh" "$SCRIPT_DIR/bin"; then
+  echo 'Optional LazyGit installation failed. Continuing with Movim.' >&2
+fi
 if [ -f "$CONFIG_DIR/release.json" ]; then
   node "$SOURCE/lua/utils/update-engine.cjs" local "$CONFIG_DIR" "$SOURCE"
 elif [ -e "$CONFIG_DIR" ] || [ -L "$CONFIG_DIR" ]; then
@@ -44,6 +47,7 @@ fi
 cat > "$BIN_DIR/movim" <<'LAUNCHER'
 #!/usr/bin/env bash
 export NVIM_APPNAME=movim
+export PATH="$PATH:$HOME/.local/share/movim/bin"
 if [ "$#" -gt 0 ] && [ -d "$1" ]; then cd "$1"; export MOVIM_PROJECT_DIR="$PWD"; shift; fi
 exec nvim "$@"
 LAUNCHER

@@ -29,7 +29,7 @@ Make sure you are in the git root (`:pwd`). A network/access error comes in the 
 
 ## lazygit won't open?
 
-`brew install lazygit` — or `<leader>gg` again
+Start with `movim` and check `:echo exepath('lazygit')`. If the path is empty, rerun the Movim installer. Git is also required for `Space gg`.
 
 ## Fold not working / all fold?
 

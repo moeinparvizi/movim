@@ -49,7 +49,7 @@ vim.api.nvim_create_autocmd("FileType", {
   group = augid,
   pattern = { "help", "man", "qf", "lspinfo", "checkhealth", "oil", "dap-float" },
   callback = function(args)
-    vim.keymap.set("n", "q", "<cmd>close<CR>", { buffer = args.buf, silent = true })
+    vim.keymap.set("n", "q", "<cmd>close<CR>", { buffer = args.buf, silent = true, desc = "Close window" })
   end,
 })
 

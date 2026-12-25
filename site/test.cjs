@@ -122,10 +122,12 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
   assert.equal(fresh.document.documentElement.lang, 'en');
   assert.equal(fresh.document.documentElement.dir, 'ltr');
   assert.equal(fresh.document.querySelector('[data-docs-link]').getAttribute('href'), 'docs-en/README.html');
+  assert.equal(fresh.document.querySelector('[data-ai-guide]').getAttribute('href'), 'docs-en/AI-PANEL.html');
   assert.equal(fresh.document.querySelector('[data-install-link]').getAttribute('href'), 'docs-en/19-platform-install.html');
   for (const link of fresh.document.querySelectorAll('[data-guide-en]')) assert.equal(link.getAttribute('href'), link.dataset.guideEn);
   fresh.click('button.language-toggle');
   assert.equal(fresh.document.querySelector('[data-docs-link]').getAttribute('href'), 'docs/README.html');
+  assert.equal(fresh.document.querySelector('[data-ai-guide]').getAttribute('href'), 'docs/AI-PANEL.html');
   assert.match(fresh.document.querySelector('h1').textContent, /movim/);
   fresh.click('#tab-terminal');
   assert.equal(fresh.document.getElementById('panel-terminal').hidden, false);
@@ -155,6 +157,8 @@ async function runtime({ file = 'index.html', saved, offline = false, assets = t
   for (const lang of ['fa', 'en', 'de']) {
     const remembered = await runtime({ saved: lang });
     assert.equal(remembered.document.documentElement.lang, lang);
+    const root = lang === 'fa' ? 'docs' : 'docs-' + lang;
+    assert.equal(remembered.document.querySelector('[data-ai-guide]').getAttribute('href'), root + '/AI-PANEL.html');
   }
   const blocked = await runtime({ storageBlocked: true });
   blocked.click('button.language-toggle');

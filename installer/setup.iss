@@ -88,7 +88,7 @@ Source: "{#Workspace}\neovim\fonts\DejaVuSansMNerdFontMono-BoldOblique.ttf"; Des
 Source: "{#Workspace}\neovim\fonts\*"; DestDir: "{app}\neovim\fonts"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#Workspace}\.tools\nvim-win64\*"; DestDir: "{app}\.tools\nvim-win64"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#Workspace}\.tools\node-v22.23.5-win-x64\*"; DestDir: "{app}\.tools\node-v22.23.5-win-x64"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "{#Workspace}\.tools\lazygit\*"; DestDir: "{app}\.tools\lazygit"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#Workspace}\.tools\movim-lazygit\windows\*"; DestDir: "{app}\bin"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#Workspace}\.tools\compiler\node_modules\@ryoppippi\zig-win32-x64\*"; DestDir: "{app}\.tools\compiler\node_modules\@ryoppippi\zig-win32-x64"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#Workspace}\.tools\bin\rg.exe"; DestDir: "{app}\.tools\bin"; Flags: ignoreversion
 Source: "{#Workspace}\.isolated\data\nvim-data\lazy\*"; DestDir: "{app}\.isolated\data\nvim-data\lazy"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: ".git\*"

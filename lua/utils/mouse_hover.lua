@@ -74,7 +74,7 @@ end
 
 function M.setup()
   vim.o.mousemoveevent = true
-  vim.keymap.set({ 'n', 'i' }, '<MouseMove>', M.move, { silent = true })
+  vim.keymap.set({ 'n', 'i' }, '<MouseMove>', M.move, { silent = true, desc = 'Show hover information' })
   vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI', 'InsertCharPre', 'BufLeave', 'WinScrolled', 'ModeChanged' }, {
     group = vim.api.nvim_create_augroup('movim-mouse-hover', { clear = true }), callback = clear,
   })

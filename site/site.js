@@ -19,6 +19,7 @@
     document.querySelector('[data-nav-label]')?.setAttribute('aria-label', fa() ? 'ناوبری اصلی' : de() ? 'Hauptnavigation' : 'Main navigation');
     document.querySelector('[data-editor-label]')?.setAttribute('aria-label', fa() ? 'پیش‌نمایش تعاملی محیط movim' : de() ? 'Interaktive Vorschau von Movim' : 'Interactive preview of movim');
     document.querySelectorAll('[data-docs-link]').forEach(link => { link.href = docsRoot() + 'README.html'; });
+    document.querySelectorAll('[data-ai-guide]').forEach(link => { link.href = docsRoot() + 'AI-PANEL.html'; });
     document.querySelectorAll('[data-install-link]').forEach(link => { link.href = docsRoot() + '19-platform-install.html'; });
     document.querySelectorAll('[data-guide-fa]').forEach(link => { link.href = fa() ? link.dataset.guideFa : link.dataset.guideEn; });
     document.querySelectorAll('[data-open-search]').forEach(button => button.setAttribute('aria-label', fa() ? 'جست‌وجوی مستندات' : de() ? 'Handbuch durchsuchen' : 'Search documentation'));

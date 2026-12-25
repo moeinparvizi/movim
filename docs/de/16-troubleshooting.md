@@ -29,7 +29,7 @@ Stellen Sie sicher, dass Sie sich im Git-Root befinden (`:pwd`). In der Benachri
 
 ## Lazygit lässt sich nicht öffnen?
 
-`brew install lazygit` – oder `<leader>gg` wieder
+Starten Sie `movim` und prüfen Sie `:echo exepath('lazygit')`. Ist der Pfad leer, führen Sie das Installationsprogramm erneut aus. Für `Space gg` benötigen Sie auch Git.
 
 ## Faltung funktioniert nicht / alles klappt?
 

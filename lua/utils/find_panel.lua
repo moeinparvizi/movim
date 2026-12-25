@@ -187,7 +187,9 @@ function M.open(options)
     style = "minimal", border = "none", zindex = 110,
   })
   set_button(s)
-  vim.keymap.set("n", "<LeftMouse>", function() toggle_button(s) end, { buffer = s.button_buf, silent = true })
+  vim.keymap.set("n", "<LeftMouse>", function() toggle_button(s) end, {
+    buffer = s.button_buf, silent = true, desc = "Show or hide replace field",
+  })
   vim.api.nvim_create_autocmd("BufEnter", {
     buffer = s.button_buf, callback = function() vim.schedule(function() toggle_button(s) end) end,
   })

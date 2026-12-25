@@ -1,4 +1,4 @@
-﻿# movim documentation
+# movim documentation
 
 movim is a customizable Neovim workspace for working with code in a terminal. This guide covers installation and everyday features.
 
@@ -28,7 +28,9 @@ Run `movim-Setup.exe` with the PATH option enabled, open a new PowerShell window
 
 ### macOS: Intel and Apple Silicon
 
-Extract `movim-macOS.zip` and run `Install.command`. The installer uses Homebrew and needs internet access. Open a new terminal and run `movim`, or pass a project path as `movim /path/to/project`. The same archive supports both architectures through Homebrew. A previous movim configuration is backed up. This package has not been tested on native macOS.
+Extract `movim-macOS.zip` and run `Install.command`. The installer uses Homebrew and needs internet access. Open a new terminal and run `movim`, or pass a project path as `movim /path/to/project`. The same archive supports both architectures. A previous movim configuration is backed up. This package has not been tested on native macOS.
+
+All three installers bundle LazyGit 0.68.0 for x64 and ARM64. The Movim launcher prefers an existing LazyGit on PATH and falls back to its private copy. On macOS and Linux, installation continues if copying LazyGit fails. Git is still required for `Space gg`.
 
 ### Linux: x86_64 and ARM64
 
@@ -231,6 +233,12 @@ For browser debugging, start the development server yourself, select **Launch Ch
 ## Pi coding assistant
 
 `Space a a` toggles the right sidebar. The **Pi** tab continues the latest chat in the current directory; use `/resume` for older chats. Scroll over the conversation to keep the composer in place. Press `Space a e` on a line or selection to ask a question or request an edit. Results appear in **Inline**. Press `y` to apply or `n` to reject; the pane stays open. **Model** (`:AIModel`) selects the inline model. **History** (`:AIHistory`) restores this directory’s inline requests and results from `~/.movim/ai`. Proposals from previous editor sessions are read-only.
+
+In **Inline**, press `i` or click the bottom input to ask a follow-up or revise a draft. Press `Enter` to send and `Esc` to return to the response. The original selection and prior turns are sent with each follow-up. Only `y` on the preview applies the latest proposal.
+
+Use `Ctrl+G` in the input or `c` in the response to preview the outgoing context and add project files, definition files, diagnostics or terminal output. Use `:AIRules` to add, edit or remove instructions for this directory. They accompany every Inline request.
+
+Press `s` to toggle individual changes across attached files. Press `t` and confirm to compare test and TypeScript results in temporary copies. Run checks only for trusted projects because scripts have your permissions. Press `y` to apply checked items to buffers and save them separately. `:AIUndo` reverses the most recent batch in this session if its buffers are unchanged.
 
 Movim bundles Pi Starline and Open TUI. Inside Pi, use `/starline` to configure the status line and `/open-tui` to change the terminal interface.
 

@@ -92,7 +92,7 @@ function M.preview(request)
   api.nvim_buf_set_lines(buf, 0, -1, false, content); vim.bo[buf].modifiable = false
   api.nvim_open_win(buf, true, { relative = 'editor', row = 2, col = 3,
     width = math.max(20, vim.o.columns - 6), height = math.max(5, vim.o.lines - 6), style = 'minimal', border = 'rounded', title = ' AI Panel · Diff ' })
-  vim.keymap.set('n', 'q', '<Cmd>close<CR>', { buffer = buf })
-  vim.keymap.set('n', '<Esc>', '<Cmd>close<CR>', { buffer = buf })
+  vim.keymap.set('n', 'q', '<Cmd>close<CR>', { buffer = buf, desc = 'Close AI panel' })
+  vim.keymap.set('n', '<Esc>', '<Cmd>close<CR>', { buffer = buf, desc = 'Close AI panel' })
 end
 return M

@@ -33,8 +33,11 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 eval "$(brew shellenv)"
 
-echo 'Installing Neovim, Node.js, ripgrep, fd and lazygit...'
-brew install neovim node ripgrep fd lazygit git
+echo 'Installing Neovim, Node.js, ripgrep, fd and Git...'
+brew install neovim node ripgrep fd git
+if ! bash "$SCRIPT_DIR/install-lazygit.sh" "$SCRIPT_DIR/bin"; then
+  echo 'Optional LazyGit installation failed. Continuing with Movim.' >&2
+fi
 if [ ! -x /Applications/WezTerm.app/Contents/MacOS/wezterm-gui ] && [ ! -x "$HOME/Applications/WezTerm.app/Contents/MacOS/wezterm-gui" ]; then
   brew install --cask wezterm
 fi
@@ -70,6 +73,7 @@ fi
 cat > "$HOME/.local/bin/movim" <<'LAUNCHER'
 #!/bin/bash
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+export PATH="$PATH:$HOME/.local/share/movim/bin"
 export NVIM_APPNAME=web-neovim
 if [ "$#" -gt 0 ] && [ -d "$1" ]; then
   cd "$1"

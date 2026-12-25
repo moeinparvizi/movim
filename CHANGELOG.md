@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.0
+
+- Continue an Inline conversation in the right sidebar. Inspect outgoing context, attach project files, definitions, diagnostics and terminal output, and manage per-project rules.
+- Preview edits across attached files, toggle individual changes, apply to buffers and undo the last batch with `:AIUndo` when the affected buffers are unchanged.
+- Compare test and TypeScript results in temporary project copies before applying a proposal.
+- Bundle verified LazyGit 0.68.0 for x64 and ARM64, prefer the existing PATH installation and remove the macOS Homebrew dependency for LazyGit.
+- Describe shortcut groups and actions in the key guide and correct the Windows Pi panel's terminal dimensions.
+
 ## 3.0.4
 
 - Give JSX and TSX component names, attributes and inline style keys distinct colors across themes.

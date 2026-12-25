@@ -53,15 +53,17 @@ end
 
 local function bind(buf, config)
   configs[buf] = config
-  local function map(key, action) vim.keymap.set('n', key, action, { buffer = buf, silent = true, nowait = true }) end
-  for _, item in ipairs(config.center) do map(item.key, function() run(item) end) end
-  map('<CR>', function() run(config.center[layouts[buf].actions[vim.fn.line('.')]]) end)
+  local function map(key, action, desc)
+    vim.keymap.set('n', key, action, { buffer = buf, silent = true, nowait = true, desc = desc })
+  end
+  for _, item in ipairs(config.center) do map(item.key, function() run(item) end, vim.trim(item.desc)) end
+  map('<CR>', function() run(config.center[layouts[buf].actions[vim.fn.line('.')]]) end, 'Run selected action')
   for key, step in pairs({ j = 1, k = -1, ['<Down>'] = 1, ['<Up>'] = -1 }) do
     map(key, function()
       local layout = layouts[buf]
       local index = ((layout.actions[vim.fn.line('.')] or 1) - 1 + step) % #config.center + 1
       api.nvim_win_set_cursor(0, { layout.rows[index], 0 })
-    end)
+    end, step == 1 and 'Next dashboard action' or 'Previous dashboard action')
   end
   api.nvim_create_autocmd('BufWipeout', { buffer = buf, once = true, callback = function() configs[buf], layouts[buf] = nil, nil end })
 end

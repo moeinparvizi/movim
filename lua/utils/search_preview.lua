@@ -95,7 +95,8 @@ function M.edit(prompt, position)
       end }) do
       local old = vim.fn.maparg(lhs, mode, false, true)
       mappings[#mappings + 1] = { mode = mode, lhs = lhs, old = old.buffer == 1 and old or nil }
-      vim.keymap.set(mode, lhs, callback, { buffer = buf, silent = true })
+      local desc = lhs == '<C-s>' and 'Save preview file' or 'Return to search results'
+      vim.keymap.set(mode, lhs, callback, { buffer = buf, silent = true, desc = desc })
     end
   end
   api.nvim_create_autocmd('WinLeave', { group = group, callback = function()

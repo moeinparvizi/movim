@@ -52,7 +52,7 @@ function M.attach(buf, win, clear, map, mouse_fallback, double_mouse_fallback)
     end
   end
   for _, key in ipairs({ '<LeftMouse>', '<2-LeftMouse>', '<3-LeftMouse>', '<4-LeftMouse>' }) do
-    vim.keymap.set({ 'n', 'i' }, key, click, { buffer = button, silent = true })
+    vim.keymap.set({ 'n', 'i' }, key, click, { buffer = button, silent = true, desc = 'Clear search text' })
   end
   vim.api.nvim_create_autocmd('BufEnter', { buffer = button, callback = function() vim.schedule(click) end })
   local group = vim.api.nvim_create_augroup('movim-search-clear-' .. buf, { clear = true })

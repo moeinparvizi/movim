@@ -7,6 +7,8 @@ node "$root/ai/manifest.cjs"
 staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT
 mkdir -p "$staging/movim-linux/config"
+node "$root/installer/bundle-lazygit.cjs" linux "$staging/movim-linux/bin"
+cp "$root/installer/install-lazygit.sh" "$staging/movim-linux/"
 cp "$root/installer/linux/Install.sh" "$root/installer/linux/README.txt" "$staging/movim-linux/"
 cp "$root/init.lua" "$root/lazy-lock.json" "$root/README.md" "$root/LICENSE" "$root/CHANGELOG.md" "$root/release.json" "$staging/movim-linux/config/"
 cp -R "$root/lua" "$root/colors" "$root/keymap" "$root/docs" "$root/fonts" "$staging/movim-linux/config/"

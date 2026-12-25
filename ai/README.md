@@ -4,4 +4,4 @@ Movim embeds the official Pi interactive terminal from pi.dev. The runtime is lo
 
 Open the green Pi panel on the right with Space a a. Use :AILogin for ChatGPT, Anthropic, OpenRouter or OpenCode; :AIConfigure opens the custom endpoint configuration. Use /model and Ctrl+S for the default model.
 
-Space a e requests an inline edit. The right panel previews the diff: y applies and n rejects. Space a f appends selected text to the draft.
+Space a e starts Inline. Ctrl+G opens context and project rules. Press i to revise, s to toggle individual changes, t to compare test results, y to apply selected changes to buffers, or n to reject. :AIUndo reverts the latest unchanged batch. :AIRules manages project instructions. Space a f appends selected text to the Pi chat draft. See docs/AI-PANEL.md for the full workflow.

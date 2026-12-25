@@ -31,6 +31,9 @@ function Add-PackageFile($archive, [string]$source, [string]$name, [bool]$execut
 }
 
 if (-not $WindowsOnly) {
+  $macTools = Join-Path $workspace '.tools/movim-lazygit/darwin'
+  & $nodePath (Join-Path $PSScriptRoot 'bundle-lazygit.cjs') darwin $macTools
+  if ($LASTEXITCODE -ne 0) { throw 'Could not bundle macOS LazyGit.' }
   Add-Type -AssemblyName System.IO.Compression
   $output = Join-Path $workspace 'movim-macOS.zip'
   $temporary = "$output.tmp"
@@ -42,6 +45,11 @@ if (-not $WindowsOnly) {
       $mac = Join-Path $PSScriptRoot 'macos'
       Add-PackageFile $zip (Join-Path $mac 'Install.command') 'movim-macOS/Install.command' $true
       Add-PackageFile $zip (Join-Path $mac 'README.txt') 'movim-macOS/README.txt'
+      Add-PackageFile $zip (Join-Path $PSScriptRoot 'install-lazygit.sh') 'movim-macOS/install-lazygit.sh'
+      foreach ($arch in @('x86_64', 'arm64')) {
+        Add-PackageFile $zip (Join-Path $macTools "$arch/lazygit") "movim-macOS/bin/$arch/lazygit" $true
+        Add-PackageFile $zip (Join-Path $macTools "$arch/LICENSE") "movim-macOS/bin/$arch/LICENSE"
+      }
       $config = Join-Path $workspace 'neovim'
       foreach ($file in @('init.lua', 'lazy-lock.json', 'README.md', 'LICENSE', 'CHANGELOG.md', 'release.json', 'site/docs-en/README.md')) {
         $path = Join-Path $config $file
@@ -89,6 +97,8 @@ if (-not $WindowsOnly) {
 }
 
 if (-not $MacOnly) {
+  & $nodePath (Join-Path $PSScriptRoot 'bundle-lazygit.cjs') windows (Join-Path $workspace '.tools/movim-lazygit/windows')
+  if ($LASTEXITCODE -ne 0) { throw 'Could not bundle Windows LazyGit.' }
   & "$PSScriptRoot/../lua/movim-terminal/prepare-terminal.ps1" -ToolsDir (Join-Path $workspace '.tools')
   if (-not (Test-Path (Join-Path $workspace 'neovim/ai/runtime/node_modules/@earendil-works/pi-coding-agent/package.json'))) { throw 'Install AI runtime dependencies with npm ci in neovim/ai/runtime before building.' }
   & tar.exe -cf (Join-Path $workspace 'neovim/ai/dist/pi-runtime.tar') -C (Join-Path $workspace 'neovim/ai/runtime') node_modules

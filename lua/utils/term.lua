@@ -10,6 +10,9 @@ function M.lazygit()
     return
   end
   require('utils.git_project').choose(function(root)
+    if vim.fn.executable('lazygit') == 0 then
+      return vim.notify('LazyGit is unavailable. Reinstall Movim or add LazyGit to PATH.', vim.log.levels.WARN)
+    end
     lazygit_term = toggleterm.Terminal:new({
       cmd = "lazygit",
       dir = root,

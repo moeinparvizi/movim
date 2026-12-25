@@ -12,11 +12,16 @@ $env:XDG_STATE_HOME = Join-Path $state 'state'
 $env:XDG_CACHE_HOME = Join-Path $state 'cache'
 $git = 'C:\Program Files\Git\cmd'
 $bin = Join-Path $state 'runtime\node_modules\.bin'
-$lazyGitBin = Join-Path $tools 'lazygit'
+$architecture = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
+$lazyGitArch = if ($architecture -eq 'ARM64') { 'arm64' } else { 'x86_64' }
+$lazyGitBin = Join-Path $workspace "bin\$lazyGitArch"
+if (!(Test-Path -LiteralPath (Join-Path $lazyGitBin 'lazygit.exe'))) {
+  $lazyGitBin = Join-Path $tools "movim-lazygit\windows\$lazyGitArch"
+}
 $bundledBin = Join-Path $tools 'bin'
 # Resolve GapGPT's bundled ripgrep from the original profile, when available.
 $gapBin = Join-Path $env:USERPROFILE 'AppData\Local\Programs\GapGPT\resources\bin'
-$env:PATH = "$($node.FullName);$bin;$git;$lazyGitBin;$bundledBin;$gapBin;$env:PATH"
+$env:PATH = "$($node.FullName);$bin;$git;$bundledBin;$gapBin;$env:PATH;$lazyGitBin"
 $zigNpm = Join-Path $tools 'compiler\node_modules\@ryoppippi\zig-win32-x64'
 if (Test-Path (Join-Path $zigNpm 'zig.exe')) { $env:PATH = "$zigNpm;$env:PATH" }
 $zig = Get-ChildItem -LiteralPath $tools -Directory -Filter 'zig-*-windows-*' | Select-Object -First 1

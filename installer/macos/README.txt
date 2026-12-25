@@ -3,6 +3,8 @@ movim for macOS
 1. Extract the entire ZIP archive.
 2. Open Install.command and follow the Terminal prompts. The installer uses
    Homebrew and may request an administrator password to install Homebrew.
+   LazyGit is bundled for Intel and Apple Silicon. An existing PATH version
+   takes priority. Git is still required.
 3. Open a new Terminal and run: movim
    To open a project: movim /path/to/project
    Alternatively, open ~/Applications/movim.command.
