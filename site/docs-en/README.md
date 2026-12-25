@@ -238,7 +238,7 @@ In **Inline**, press `i` or click the bottom input to ask a follow-up or revise 
 
 Use `Ctrl+G` in the input or `c` in the response to preview the outgoing context and add project files, definition files, diagnostics or terminal output. Use `:AIRules` to add, edit or remove instructions for this directory. They accompany every Inline request.
 
-Press `s` to toggle individual changes across attached files. Press `t` and confirm to compare test and TypeScript results in temporary copies. Run checks only for trusted projects because scripts have your permissions. Press `y` to apply checked items to buffers and save them separately. `:AIUndo` reverses the most recent batch in this session if its buffers are unchanged.
+Press `s` to toggle individual changes across attached files. Press `t` and confirm to compare test and TypeScript results in temporary copies. On Windows, drive and folder names can differ in capitalization. Run checks only for trusted projects because scripts have your permissions. Press `y` to apply checked items to buffers and save them separately. `:AIUndo` reverses the most recent batch in this session if its buffers are unchanged.
 
 Movim bundles Pi Starline and Open TUI. Inside Pi, use `/starline` to configure the status line and `/open-tui` to change the terminal interface.
 

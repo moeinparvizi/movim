@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.1
+
+- Resolve Windows project paths consistently when drive or folder casing differs between the current directory and editor buffers.
+
 ## 4.0.0
 
 - Continue an Inline conversation in the right sidebar. Inspect outgoing context, attach project files, definitions, diagnostics and terminal output, and manage per-project rules.

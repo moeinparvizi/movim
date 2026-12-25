@@ -48,6 +48,7 @@ local proposal = {
   files = { { path = 'b.ts', replacement = 'const e = 8;' } },
 }
 local plan = review.create(snapshot, proposal, context.files)
+if vim.fn.has('win32') == 1 then plan.root = plan.root:lower() end
 assert(#plan.files[1].hunks == 2)
 plan.files[1].hunks[2].enabled = false
 assert(review.selected(plan.files[1]):find('d = 4;', 1, true))
@@ -59,6 +60,7 @@ assert(result:find('added · a.ts', 1, true), result)
 assert(result:find('existing · existing.ts', 1, true), result)
 assert(content(source) == snapshot.text and vim.fn.readfile('a.ts')[1] == 'const a: number = 1;')
 assert(content(other) == 'const e = 5;')
+plan.root = vim.fn.getcwd()
 vim.bo[other].readonly = true
 assert(not pcall(review.apply, plan) and content(source) == snapshot.text)
 vim.bo[other].readonly = false

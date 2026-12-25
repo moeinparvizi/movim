@@ -1,18 +1,18 @@
 local api = vim.api
 local review = require('movim_ai.review')
 local editor = require('movim_ai.editor')
+local project = require('movim_ai.project')
 local script = vim.fn.fnamemodify(debug.getinfo(1, 'S').source:sub(2), ':p:h') .. '/check.cjs'
 local M = {}
 
 local function payload(plan)
-  local root = vim.fs.normalize(plan.root):gsub('/$', '') .. '/'
   local baseline, proposed = {}, {}
   for _, buf in ipairs(api.nvim_list_bufs()) do
     if api.nvim_buf_is_loaded(buf) and vim.bo[buf].buftype == '' and vim.bo[buf].modified then
       local s = editor.snapshot(buf)
-      local path = vim.fs.normalize(s.path)
-      if path:sub(1, #root) == root then
-        table.insert(baseline, { path = path:sub(#root + 1), text = s.text .. (vim.bo[buf].endofline and '\n' or '') })
+      local path = project.relative(plan.root, s.path)
+      if path then
+        table.insert(baseline, { path = path, text = s.text .. (vim.bo[buf].endofline and '\n' or '') })
       end
     end
   end
@@ -22,8 +22,7 @@ local function payload(plan)
       local s = item.snapshot
       local valid, reason = editor.current(s)
       assert(valid, reason)
-      local path = vim.fs.normalize(s.path)
-      assert(path:sub(1, #root) == root, 'Save the file inside the project first')
+      local path = assert(project.relative(plan.root, s.path), 'Save the file inside the project first')
       local lines, range = vim.deepcopy(s.lines), s.range
       local tail = vim.bo[s.buf].endofline and '\n' or ''
       local first, last = range[1] + 1, range[3]
@@ -35,7 +34,7 @@ local function payload(plan)
       if replacement ~= '' or s.kind == 'character' then
         table.insert(lines, first, replacement)
       end
-      table.insert(proposed, { path = path:sub(#root + 1), text = table.concat(lines, '\n') .. tail })
+      table.insert(proposed, { path = path, text = table.concat(lines, '\n') .. tail })
     end
   end
   assert(#proposed > 0, 'Select at least one change')

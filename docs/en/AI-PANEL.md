@@ -18,6 +18,8 @@ For example, select the product request in `SmartSearch.tsx`, attach the service
 
 Press `t` and choose **Run checks** to compare the original and selected changes in two temporary project copies. Movim runs `npm test` if a test script exists, otherwise `node --test`. When a `tsconfig.json` is present, it also runs TypeScript with `--noEmit`. Read both exit codes and reports. The added, existing and resolved labels compare matching diagnostic text. Run from the project directory with dependencies installed. The copy limit is 1 GiB. Symlinks and some sensitive files are skipped. Only run checks in trusted projects. Scripts run with your permissions and a temporary copy is not a security sandbox.
 
+On Windows, the project check accepts different capitalization of the same drive or directory.
+
 ## Apply and undo
 
 Press `y` to apply the selected changes to buffers or `n` to reject. Save individual files or use `:wall` to write them to disk. `:AIUndo` reverts the latest batch for this project in the current session. It stops if an affected buffer has changed or closed. Save again to persist the reversal.

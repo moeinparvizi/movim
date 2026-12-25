@@ -43,15 +43,21 @@ function M.new(snapshot)
   return { source = snapshot, root = vim.fn.getcwd(), folder = archive.folder(), files = {}, notes = {} }
 end
 
-function M.add(project, path)
-  assert(vim.fn.getcwd() == project.root, 'Project changed. Start a new Inline conversation.')
-  local root = vim.uv.fs_realpath(project.root)
-  local full = vim.uv.fs_realpath(vim.fn.fnamemodify(path, ':p'))
-  assert(full and root, 'File not found')
+function M.relative(root, path)
+  local full = vim.uv.fs_realpath(path)
+  root = vim.uv.fs_realpath(root)
+  if not full or not root then return end
   full, root = vim.fs.normalize(full), vim.fs.normalize(root)
   local prefix = root:gsub('/$', '') .. '/'
-  assert(full:sub(1, #prefix) == prefix, 'Choose a file inside this project')
-  local name = full:sub(#prefix + 1)
+  local parent = full:sub(1, #prefix)
+  if vim.fn.has('win32') == 1 then parent, prefix = parent:lower(), prefix:lower() end
+  if parent == prefix then return full:sub(#prefix + 1), full end
+end
+
+function M.add(project, path)
+  assert(vim.fn.getcwd() == project.root, 'Project changed. Start a new Inline conversation.')
+  local name, full = M.relative(project.root, vim.fn.fnamemodify(path, ':p'))
+  assert(name, 'Choose a file inside this project')
   local stat = vim.uv.fs_stat(full)
   assert(stat and stat.type == 'file' and stat.size <= 512 * 1024, 'Expected a text file up to 512 KiB')
   assert(not require('movim_ai.context').sensitive(full, policy), 'Sensitive file blocked')

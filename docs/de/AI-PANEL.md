@@ -18,6 +18,8 @@ Markieren Sie beispielsweise die Produktabfrage in `SmartSearch.tsx`, hängen Si
 
 Drücken Sie `t` und wählen Sie **Run checks**. Movim vergleicht den Originalzustand und die ausgewählten Änderungen in zwei temporären Kopien. Gibt es ein Testskript, läuft `npm test`, sonst `node --test`. Bei vorhandener `tsconfig.json` läuft TypeScript zusätzlich mit `--noEmit`. Prüfen Sie beide Rückgabecodes und Berichte. Die Kategorien added, existing und resolved beruhen auf einem Textvergleich der Meldungen. Starten Sie im Projektverzeichnis mit installierten Abhängigkeiten. Die Kopie ist auf 1 GiB begrenzt. Symbolische Links und bestimmte sensible Dateien werden ausgelassen. Testen Sie nur vertrauenswürdige Projekte. Skripte besitzen Ihre Berechtigungen. Die Kopie ist keine Sicherheitsumgebung.
 
+Unter Windows akzeptiert die Projektprüfung unterschiedliche Groß- und Kleinschreibung für dasselbe Laufwerk oder Verzeichnis.
+
 ## Übernehmen und rückgängig machen
 
 Mit `y` übernehmen Sie die Auswahl in die Puffer, mit `n` lehnen Sie den Vorschlag ab. Speichern Sie einzelne Dateien oder schreiben Sie mit `:wall` alle Änderungen. `:AIUndo` macht die letzte gemeinsame Änderung dieses Projekts in der aktuellen Sitzung rückgängig. Ist ein betroffener Puffer geändert oder geschlossen, wird der Vorgang abgebrochen. Speichern Sie danach erneut.
