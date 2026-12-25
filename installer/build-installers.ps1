@@ -47,8 +47,7 @@ if (-not $WindowsOnly) {
       Add-PackageFile $zip (Join-Path $mac 'README.txt') 'movim-macOS/README.txt'
       Add-PackageFile $zip (Join-Path $PSScriptRoot 'install-lazygit.sh') 'movim-macOS/install-lazygit.sh'
       foreach ($arch in @('x86_64', 'arm64')) {
-        Add-PackageFile $zip (Join-Path $macTools "$arch/lazygit") "movim-macOS/bin/$arch/lazygit" $true
-        Add-PackageFile $zip (Join-Path $macTools "$arch/LICENSE") "movim-macOS/bin/$arch/LICENSE"
+        Add-PackageFile $zip (Join-Path $macTools "$arch/lazygit.tar.gz") "movim-macOS/bin/$arch/lazygit.tar.gz"
       }
       $config = Join-Path $workspace 'neovim'
       foreach ($file in @('init.lua', 'lazy-lock.json', 'README.md', 'LICENSE', 'CHANGELOG.md', 'release.json', 'site/docs-en/README.md')) {

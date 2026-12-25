@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.2
+
+- Keep macOS LazyGit binaries in their original compressed archives for offline installation and compatibility with older Movim updaters.
+
 ## 4.0.1
 
 - Resolve Windows project paths consistently when drive or folder casing differs between the current directory and editor buffers.

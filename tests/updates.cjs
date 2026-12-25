@@ -211,6 +211,10 @@ function ai(values) {
   if (fs.existsSync(archive)) {
     const entries = engine.unzip(fs.readFileSync(archive));
     const version = JSON.parse(entries.get('movim-macOS/config/release.json')).version;
+    for (const arch of ['x86_64', 'arm64']) {
+      const binary = entries.get('movim-macOS/bin/' + arch + '/lazygit.tar.gz');
+      assert(binary && binary[0] === 0x1f && binary[1] === 0x8b, 'Missing bundled LazyGit archive: ' + arch);
+    }
     assert(engine.packageFiles(entries, version, false).size > 50);
     console.log('PASS actual macOS distribution archive and all file hashes');
   }

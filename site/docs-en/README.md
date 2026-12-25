@@ -30,7 +30,7 @@ Run `movim-Setup.exe` with the PATH option enabled, open a new PowerShell window
 
 Extract `movim-macOS.zip` and run `Install.command`. The installer uses Homebrew and needs internet access. Open a new terminal and run `movim`, or pass a project path as `movim /path/to/project`. The same archive supports both architectures. A previous movim configuration is backed up. This package has not been tested on native macOS.
 
-All three installers bundle LazyGit 0.68.0 for x64 and ARM64. The Movim launcher prefers an existing LazyGit on PATH and falls back to its private copy. On macOS and Linux, installation continues if copying LazyGit fails. Git is still required for `Space gg`.
+All three installers bundle LazyGit 0.68.0 for x64 and ARM64. On macOS the installer extracts the matching binary and license from the bundled official archive. The Movim launcher prefers an existing LazyGit on PATH and falls back to its private copy. On macOS and Linux, installation continues if installing LazyGit fails. Git is still required for `Space gg`.
 
 ### Linux: x86_64 and ARM64
 

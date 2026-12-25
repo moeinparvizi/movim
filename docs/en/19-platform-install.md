@@ -10,6 +10,8 @@ file `movim-Setup.exe` Download and run The installer installs Neovim and the ac
 
 Shared file `movim-macOS.zip` Get it, complete the extraction and `Install.command` run the The installer uses Homebrew to provide Neovim, Node, ripgrep and other tools; Internet connection is required. After installation in the terminal `movim` run the This package is built independent of the architecture, and Homebrew chooses the architecture of the tools for the same device.
 
+The macOS package contains the official compressed LazyGit archives for both architectures. The installer extracts the matching binary and license locally.
+
 ## Linux x86_64 and ARM64
 
 First, install Neovim version 0.11 or later, Git, Node.js/npm, ripgrep, and curl from your appropriate distribution method. Some plugins also require a C compiler and build tools. then `movim-linux.tar.gz` Download and run:

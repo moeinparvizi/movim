@@ -39,6 +39,14 @@ for (const arch of ['x86_64', 'arm64']) {
   }
   const directory = path.join(output, arch);
   fs.mkdirSync(directory, { recursive: true });
+  if (platform === 'darwin') {
+    // Older Movim updaters limit each ZIP entry to 16 MiB. Keep the official
+    // compressed archive (binary and MIT license) intact for offline install.
+    if (fs.statSync(archive).size > 16 * 1024 * 1024) throw Error('Archive exceeds updater entry limit');
+    fs.copyFileSync(archive, path.join(directory, 'lazygit.tar.gz'));
+    console.log('Verified ' + name);
+    continue;
+  }
   for (const file of [binary, 'LICENSE']) {
     const bytes = execFileSync('tar', ['-xOf', name, file], {
       cwd: cache, maxBuffer: 128 * 1024 * 1024,
