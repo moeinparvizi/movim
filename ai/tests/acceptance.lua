@@ -121,11 +121,27 @@ test('Visual Unicode, reverse, line and block selections', function()
   vim.cmd('normal! \22'); assert(not pcall(E.visual)); vim.cmd('normal! \27')
 end)
 test('Panel hide/show retains tabs and does not create editor tabpages', function()
-  require('movim_ai').setup(vim.tbl_extend('force', config, { keys = { toggle = false, selection = false, attach = false } }))
+  require('movim_ai').setup(vim.tbl_extend('force', { adapter = fake.new, context_window = 100000 }, { keys = { toggle = false, selection = false, attach = false } }))
   local ui = require('movim_ai.ui'); local tab = S.current(); local count = #vim.api.nvim_list_tabpages()
   ui.open(); ui.hide(); ui.open(); assert(S.current() == tab and #vim.api.nvim_list_tabpages() == count)
   for _, position in ipairs({ 'left', 'top', 'bottom', 'right' }) do ui.move(position); ui.resize(20) end
   ui.hide()
+end)
+test('Sensitive file names are blocked before AI requests', function()
+  local defaults = require('movim_ai').config
+  for _, name in ipairs({ 'prod.env', '.npmrc', 'PROD.ENV', '.env.local' }) do
+    local b = buffer('synthetic-test-value')
+    vim.api.nvim_buf_set_name(b, vim.fn.tempname() .. '/' .. name)
+    local snapshot = E.capture(b, { 0, 0, 0, 1 })
+    local tab = S.new()
+    local ok, err = pcall(S.send, tab, 'Prompt', snapshot, defaults)
+    assert(not ok and err:find('Sensitive file blocked', 1, true) and not tab.client)
+    S.attach(tab, snapshot)
+    ok, err = pcall(S.send, tab, 'Prompt', nil, defaults)
+    assert(not ok and err:find('Sensitive file blocked', 1, true) and not tab.client)
+    ok, err = pcall(require('movim_ai.project').new, snapshot)
+    assert(not ok and err:find('Sensitive file blocked', 1, true))
+  end
 end)
 test('Cancelling prompt creates neither request nor tab', function()
   local before = #S.tabs; local original = vim.ui.input

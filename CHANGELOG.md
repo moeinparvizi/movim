@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.3
+
+- Block files ending in `.env` and files named `.npmrc` by default in AI Inline and project context.
+
 ## 4.0.2
 
 - Keep macOS LazyGit binaries in their original compressed archives for offline installation and compatibility with older Movim updaters.

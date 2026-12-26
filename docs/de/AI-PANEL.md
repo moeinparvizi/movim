@@ -1,5 +1,7 @@
 # Pi in Movim
 
+Movim verhindert standardmäßig, dass sensible Dateien wie `prod.env` und `.npmrc` an die KI gesendet werden.
+
 Mit `Space a a` öffnen und schließen Sie **Pi**. Melden Sie sich mit `:AILogin` an. Mit `/resume` in Pi öffnen Sie frühere Gespräche. `Space a f` fügt die Auswahl zum Chatentwurf hinzu. Die mitgelieferten Erweiterungen konfigurieren Sie mit `/starline` und `/open-tui`.
 
 ## Code besprechen

@@ -127,7 +127,7 @@ function M.setup(options)
   M.config = vim.tbl_deep_extend('force', {
     root = root, node = 'node', provider = 'movim-custom', model = '', base_url = '', api = 'openai-completions',
     api_key_env = 'MOVIM_AI_API_KEY', context_window = 32768, output_tokens = 4096, timeout_ms = 120000,
-    sensitive_policy = 'deny', sensitive_patterns = { '/%.env', '^%.env', '%.pem$', '%.key$', '/id_rsa', '/id_ed25519', '/credentials', '/secrets?[%./]', '/%.ssh/', '/auth%.json$' },
+    sensitive_policy = 'deny', sensitive_patterns = { '/%.env', '^%.env', '%.env$', '/%.npmrc$', '^%.npmrc$', '%.pem$', '%.key$', '/id_rsa', '/id_ed25519', '/credentials', '/secrets?[%./]', '/%.ssh/', '/auth%.json$' },
     keys = { toggle = '<leader>aa', selection = '<leader>ae', attach = '<leader>af' },
     panel_keys = { chat = 'i', new = 'n', select = 't', rename = 'r', close_tab = 'x', cancel = '<C-c>', preview = 'd', apply = 'a', reject = 'R', hide = 'q' },
   }, saved, options or vim.g.movim_ai or {})

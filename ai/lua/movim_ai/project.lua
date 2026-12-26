@@ -2,7 +2,7 @@ local api = vim.api
 local archive = require('movim_ai.archive')
 local editor = require('movim_ai.editor')
 local M = {}
-local policy = { sensitive_patterns = { '/%.env', '%.pem$', '%.key$', '/id_rsa', '/id_ed25519',
+local policy = { sensitive_patterns = { '/%.env', '%.env$', '/%.npmrc$', '^%.npmrc$', '%.pem$', '%.key$', '/id_rsa', '/id_ed25519',
   '/credentials', '/secrets?[%./]', '/%.ssh/', '/auth%.json$', '/%.git/', '/%.movim/' } }
 
 local function safe(snapshot)

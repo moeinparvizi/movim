@@ -1,5 +1,7 @@
 # Pi in Movim
 
+By default, Movim blocks sensitive files such as `prod.env` and `.npmrc` from being sent to AI.
+
 Press `Space a a` to toggle **Pi**. Use `:AILogin` to sign in and `/resume` in Pi to reopen an older chat. `Space a f` appends selected text to the Pi chat draft. Configure the bundled extensions with `/starline` and `/open-tui`.
 
 ## Discuss code
